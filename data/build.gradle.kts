@@ -18,6 +18,11 @@ android {
     }
 }
 
+// Content tests read the bundled JSON from disk; declare it so they rerun when content changes.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets").withPropertyName("bundledContent")
+}
+
 dependencies {
     api(project(":domain"))
     implementation(libs.kotlinx.serialization.json)
