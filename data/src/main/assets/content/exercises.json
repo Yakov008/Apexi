@@ -705,5 +705,1800 @@
         { "title": "NSCA: Essentials of Strength Training and Conditioning, 4-е изд., 2016" }
       ]
     }
+    ,
+    {
+      "id": "db_bench",
+      "name": "Жим гантелей лёжа",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "DUMBBELLS",
+        "BENCH"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Уприте стопы в пол, лягте, удерживая гантели по сторонам груди.",
+        "Выжмите вес, сохраняя кисти над предплечьями.",
+        "Опустите его плавно до глубины, на которой сохраняется опора спины."
+      ],
+      "mistakes": [
+        "Отрыв таза или залом кисти."
+      ],
+      "safety": [
+        "Для тяжёлого жима штанги проверьте высоту упоров с пустым грифом."
+      ],
+      "substitutes": [
+        "bench_press",
+        "chest_press",
+        "incline_db_press"
+      ],
+      "rationale": "Основной жим с измеримой нагрузкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "bench_press",
+      "name": "Жим штанги лёжа",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "BARBELL",
+        "BENCH"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Установите страховочные упоры, лягте глазами под грифом и снимите его закрытым хватом.",
+        "Выжмите вес, сохраняя кисти над предплечьями.",
+        "Опустите его плавно до глубины, на которой сохраняется опора спины."
+      ],
+      "mistakes": [
+        "Отрыв таза или залом кисти."
+      ],
+      "safety": [
+        "Для тяжёлого жима штанги проверьте высоту упоров с пустым грифом."
+      ],
+      "substitutes": [
+        "db_bench",
+        "chest_press",
+        "incline_db_press"
+      ],
+      "rationale": "Основной жим с измеримой нагрузкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "chest_press",
+      "name": "Жим в рычажном тренажёре",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "PLATE_LOADED_MACHINE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "LOW",
+      "technique": [
+        "Отрегулируйте сиденье, чтобы рукояти оказались примерно у середины груди.",
+        "Выжмите вес, сохраняя кисти над предплечьями.",
+        "Опустите его плавно до глубины, на которой сохраняется опора спины."
+      ],
+      "mistakes": [
+        "Отрыв таза или залом кисти."
+      ],
+      "safety": [
+        "Для тяжёлого жима штанги проверьте высоту упоров с пустым грифом."
+      ],
+      "substitutes": [
+        "db_bench",
+        "bench_press",
+        "incline_db_press"
+      ],
+      "rationale": "Основной жим с измеримой нагрузкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "incline_db_press",
+      "name": "Жим гантелей на наклонной скамье",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "DUMBBELLS",
+        "BENCH"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Поставьте спинку на небольшой наклон и устойчиво поставьте стопы.",
+        "Выжмите вес, сохраняя кисти над предплечьями.",
+        "Опустите его плавно до глубины, на которой сохраняется опора спины."
+      ],
+      "mistakes": [
+        "Отрыв таза или залом кисти."
+      ],
+      "safety": [
+        "Для тяжёлого жима штанги проверьте высоту упоров с пустым грифом."
+      ],
+      "substitutes": [
+        "db_bench",
+        "bench_press",
+        "chest_press"
+      ],
+      "rationale": "Основной жим с измеримой нагрузкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "cable_fly",
+      "name": "Сведения в кроссовере",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмитесь за две рукояти и сделайте небольшой шаг вперёд в устойчивую стойку.",
+        "Сведите руки перед грудью, сохраняя небольшой сгиб в локтях.",
+        "Разведите руки до комфортной ширины под контролем."
+      ],
+      "mistakes": [
+        "Раскачка корпуса или чрезмерный отвод рук назад."
+      ],
+      "safety": [
+        "Уменьшите начальную ширину, если трудно начать движение плавно."
+      ],
+      "substitutes": [
+        "pec_deck"
+      ],
+      "rationale": "Дополнительное сведение рук после жимов. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "pec_deck",
+      "name": "Сведения в пек-деке",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "MACHINE"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Подберите сиденье и начальную ширину рычагов, прижмите спину к опоре.",
+        "Сведите руки перед грудью, сохраняя небольшой сгиб в локтях.",
+        "Разведите руки до комфортной ширины под контролем."
+      ],
+      "mistakes": [
+        "Раскачка корпуса или чрезмерный отвод рук назад."
+      ],
+      "safety": [
+        "Уменьшите начальную ширину, если трудно начать движение плавно."
+      ],
+      "substitutes": [
+        "cable_fly"
+      ],
+      "rationale": "Дополнительное сведение рук после жимов. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "dips",
+      "name": "Отжимания на брусьях",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "DIP_BARS"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "С опоры выйдите на прямые руки, стабилизируйте корпус.",
+        "Сгибайте локти и опускайтесь в контролируемой амплитуде.",
+        "Оттолкнитесь от рукоятей и вернитесь вверх."
+      ],
+      "mistakes": [
+        "Провал вниз и раскачивание ногами."
+      ],
+      "safety": [
+        "При боли в плече прекратите подход.",
+        "В гравитроне проверьте указания по выходу с платформы."
+      ],
+      "substitutes": [
+        "assisted_dips"
+      ],
+      "rationale": "Жим с собственным весом. Противовес позволяет уменьшить нагрузку. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "assisted_dips",
+      "name": "Отжимания в гравитроне",
+      "group": "CHEST",
+      "primaryMuscles": [
+        "CHEST"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "FRONT_DELTS"
+      ],
+      "equipment": [
+        "ASSISTED_MACHINE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "Выберите противовес, возьмитесь за брусья и осторожно встаньте коленями на подвижную платформу.",
+        "Сгибайте локти и опускайтесь в контролируемой амплитуде.",
+        "Оттолкнитесь от рукоятей и вернитесь вверх."
+      ],
+      "mistakes": [
+        "Провал вниз и раскачивание ногами."
+      ],
+      "safety": [
+        "При боли в плече прекратите подход.",
+        "В гравитроне проверьте указания по выходу с платформы."
+      ],
+      "substitutes": [
+        "dips"
+      ],
+      "rationale": "Жим с собственным весом. Противовес позволяет уменьшить нагрузку. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "lat_pulldown",
+      "name": "Тяга верхнего блока",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Подгоните валик под бёдра, сядьте устойчиво и возьмитесь за рукоять.",
+        "Направьте локти вниз, ведя рукоять перед собой к верхней части груди.",
+        "Верните руки вверх без рывка."
+      ],
+      "mistakes": [
+        "Запрокидывание головы и сильное отклонение корпуса."
+      ],
+      "safety": [
+        "Подберите вес, с которым бёдра остаются под валиком."
+      ],
+      "substitutes": [
+        "pull_up"
+      ],
+      "rationale": "Вертикальная тяга с регулируемым весом. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        },
+        {
+          "title": "ACE Exercise Library — Тяга верхнего блока",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/158/seated-lat-pulldown/"
+        }
+      ]
+    },
+    {
+      "id": "pull_up",
+      "name": "Подтягивания",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "PULL_UP_BAR"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Возьмитесь закрытым хватом за устойчивую перекладину, уберите ноги с опоры.",
+        "Тяните локти к бокам, поднимая корпус к рукоятям.",
+        "Плавно вернитесь в исходное положение."
+      ],
+      "mistakes": [
+        "Толчок ногами и вытягивание подбородка."
+      ],
+      "safety": [
+        "Используйте ступень при выходе и сходе."
+      ],
+      "substitutes": [
+        "assisted_pull_up"
+      ],
+      "rationale": "Вертикальная тяга с собственным весом или поддержкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "assisted_pull_up",
+      "name": "Подтягивания в гравитроне",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "ASSISTED_MACHINE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "Настройте противовес, возьмитесь за верхние рукояти и плавно нагрузите платформу.",
+        "Тяните локти к бокам, поднимая корпус к рукоятям.",
+        "Плавно вернитесь в исходное положение."
+      ],
+      "mistakes": [
+        "Толчок ногами и вытягивание подбородка."
+      ],
+      "safety": [
+        "Используйте ступень при выходе и сходе."
+      ],
+      "substitutes": [
+        "pull_up"
+      ],
+      "rationale": "Вертикальная тяга с собственным весом или поддержкой. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "bent_row",
+      "name": "Тяга штанги в наклоне",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "BARBELL"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Возьмите штангу, отведите таз назад и удерживайте выбранный наклон корпуса.",
+        "Направьте локти назад и подтяните вес к туловищу.",
+        "Верните вес, сохраняя положение корпуса."
+      ],
+      "mistakes": [
+        "Рывок корпусом и подъём плеч к ушам."
+      ],
+      "safety": [
+        "Для односторонней тяги следите, чтобы грудная клетка не разворачивалась вслед за гантелью."
+      ],
+      "substitutes": [
+        "seated_row",
+        "db_row",
+        "supported_row"
+      ],
+      "rationale": "Горизонтальная тяга. Варианты с опорой упрощают удержание корпуса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "seated_row",
+      "name": "Тяга горизонтального блока сидя",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Поставьте стопы на опоры, сядьте устойчиво и выберите слабину троса.",
+        "Направьте локти назад и подтяните вес к туловищу.",
+        "Верните вес, сохраняя положение корпуса."
+      ],
+      "mistakes": [
+        "Рывок корпусом и подъём плеч к ушам."
+      ],
+      "safety": [
+        "Для односторонней тяги следите, чтобы грудная клетка не разворачивалась вслед за гантелью."
+      ],
+      "substitutes": [
+        "bent_row",
+        "db_row",
+        "supported_row"
+      ],
+      "rationale": "Горизонтальная тяга. Варианты с опорой упрощают удержание корпуса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "db_row",
+      "name": "Тяга гантели одной рукой с упором",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "DUMBBELLS",
+        "BENCH"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Упритесь свободной рукой в скамью, поставьте стопы устойчиво и выровняйте плечи.",
+        "Направьте локти назад и подтяните вес к туловищу.",
+        "Верните вес, сохраняя положение корпуса."
+      ],
+      "mistakes": [
+        "Рывок корпусом и подъём плеч к ушам."
+      ],
+      "safety": [
+        "Для односторонней тяги следите, чтобы грудная клетка не разворачивалась вслед за гантелью."
+      ],
+      "substitutes": [
+        "bent_row",
+        "seated_row",
+        "supported_row"
+      ],
+      "rationale": "Горизонтальная тяга. Варианты с опорой упрощают удержание корпуса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "supported_row",
+      "name": "Тяга в тренажёре с упором грудью",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK",
+        "BICEPS"
+      ],
+      "equipment": [
+        "MACHINE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Отрегулируйте сиденье так, чтобы опора поддерживала грудь и позволяла дотянуться до рукоятей.",
+        "Направьте локти назад и подтяните вес к туловищу.",
+        "Верните вес, сохраняя положение корпуса."
+      ],
+      "mistakes": [
+        "Рывок корпусом и подъём плеч к ушам."
+      ],
+      "safety": [
+        "Для односторонней тяги следите, чтобы грудная клетка не разворачивалась вслед за гантелью."
+      ],
+      "substitutes": [
+        "bent_row",
+        "seated_row",
+        "db_row"
+      ],
+      "rationale": "Горизонтальная тяга. Варианты с опорой упрощают удержание корпуса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "cable_pullover",
+      "name": "Пуловер на верхнем блоке",
+      "group": "BACK",
+      "primaryMuscles": [
+        "LATS"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмите рукоять верхнего блока, отступите и слегка наклонитесь от таза.",
+        "Слегка согните локти и проведите рукоять по дуге к бёдрам.",
+        "Верните руки вверх, сохраняя угол в локтях."
+      ],
+      "mistakes": [
+        "Разгибание локтей и раскачка корпусом."
+      ],
+      "safety": [
+        "Ограничьте верхнюю точку, если приходится прогибать поясницу."
+      ],
+      "substitutes": [
+        "lat_pulldown",
+        "pull_up"
+      ],
+      "rationale": "Дополнительная тяга с почти фиксированным локтем. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "db_overhead_press",
+      "name": "Жим гантелей сидя над головой",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "FRONT_DELTS"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "SIDE_DELTS"
+      ],
+      "equipment": [
+        "DUMBBELLS",
+        "BENCH"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Обопритесь спиной о скамью и установите гантели у плеч.",
+        "Выжмите вес вверх, сохраняя корпус устойчивым.",
+        "Опустите его под контролем до исходной точки."
+      ],
+      "mistakes": [
+        "Толчок ногами и выраженный прогиб поясницы."
+      ],
+      "safety": [
+        "Если для подъёма приходится отклоняться назад, уменьшите нагрузку."
+      ],
+      "substitutes": [
+        "overhead_press",
+        "shoulder_press"
+      ],
+      "rationale": "Вертикальный жим для плечевого пояса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        },
+        {
+          "title": "ACE Exercise Library — Жим гантелей сидя над головой",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/45/seated-overhead-press/"
+        }
+      ]
+    },
+    {
+      "id": "overhead_press",
+      "name": "Жим штанги стоя",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "FRONT_DELTS"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "SIDE_DELTS"
+      ],
+      "equipment": [
+        "BARBELL"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Снимите штангу со стоек к верхней части груди, поставьте стопы устойчиво.",
+        "Выжмите вес вверх, сохраняя корпус устойчивым.",
+        "Опустите его под контролем до исходной точки."
+      ],
+      "mistakes": [
+        "Толчок ногами и выраженный прогиб поясницы."
+      ],
+      "safety": [
+        "Если для подъёма приходится отклоняться назад, уменьшите нагрузку."
+      ],
+      "substitutes": [
+        "db_overhead_press",
+        "shoulder_press"
+      ],
+      "rationale": "Вертикальный жим для плечевого пояса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "shoulder_press",
+      "name": "Жим над головой в тренажёре",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "FRONT_DELTS"
+      ],
+      "secondaryMuscles": [
+        "TRICEPS",
+        "SIDE_DELTS"
+      ],
+      "equipment": [
+        "MACHINE"
+      ],
+      "joints": [
+        "SHOULDER",
+        "ELBOW"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Отрегулируйте сиденье, чтобы рукояти находились у плеч и до них было удобно дотянуться.",
+        "Выжмите вес вверх, сохраняя корпус устойчивым.",
+        "Опустите его под контролем до исходной точки."
+      ],
+      "mistakes": [
+        "Толчок ногами и выраженный прогиб поясницы."
+      ],
+      "safety": [
+        "Если для подъёма приходится отклоняться назад, уменьшите нагрузку."
+      ],
+      "substitutes": [
+        "db_overhead_press",
+        "overhead_press"
+      ],
+      "rationale": "Вертикальный жим для плечевого пояса. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        },
+        {
+          "title": "ACE Exercise Library — Жим над головой в тренажёре",
+          "url": "https://www.acefitness.org/resources/everyone/exercise-library/186/seated-shoulder-press/"
+        }
+      ]
+    },
+    {
+      "id": "lateral_raise",
+      "name": "Махи гантелями в стороны",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "SIDE_DELTS"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмите лёгкие гантели, стойте устойчиво со слегка согнутыми локтями.",
+        "Поднимите руки в стороны и немного вперёд примерно до уровня плеч или комфортной высоты.",
+        "Опустите плавно по той же дуге."
+      ],
+      "mistakes": [
+        "Разгон от бёдер и пожимание плечами."
+      ],
+      "safety": [
+        "Выберите нагрузку, при которой начало повтора контролируется."
+      ],
+      "substitutes": [
+        "cable_lateral_raise"
+      ],
+      "rationale": "Дополнительное отведение плеча. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "cable_lateral_raise",
+      "name": "Махи в кроссовере одной рукой",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "SIDE_DELTS"
+      ],
+      "secondaryMuscles": [],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Встаньте боком к нижнему блоку и возьмите рукоять дальней рукой.",
+        "Поднимите руки в стороны и немного вперёд примерно до уровня плеч или комфортной высоты.",
+        "Опустите плавно по той же дуге."
+      ],
+      "mistakes": [
+        "Разгон от бёдер и пожимание плечами."
+      ],
+      "safety": [
+        "Выберите нагрузку, при которой начало повтора контролируется."
+      ],
+      "substitutes": [
+        "lateral_raise"
+      ],
+      "rationale": "Дополнительное отведение плеча. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "reverse_pec_deck",
+      "name": "Обратные разведения в пек-деке",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "REAR_DELTS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK"
+      ],
+      "equipment": [
+        "MACHINE"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Сядьте лицом к опоре, рукояти установите примерно на уровне плеч.",
+        "С небольшим сгибом локтей разведите руки в стороны.",
+        "Верните их перед собой без ускорения."
+      ],
+      "mistakes": [
+        "Сгибание локтей превращает разведение в тягу."
+      ],
+      "safety": [
+        "Завершите повтор до того, как потребуется раскачать корпус."
+      ],
+      "substitutes": [
+        "bent_reverse_fly"
+      ],
+      "rationale": "Дополнительное движение для задних дельт. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "bent_reverse_fly",
+      "name": "Разведения гантелей в наклоне",
+      "group": "SHOULDERS",
+      "primaryMuscles": [
+        "REAR_DELTS"
+      ],
+      "secondaryMuscles": [
+        "UPPER_BACK"
+      ],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "SHOULDER"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Наклонитесь от таза, слегка согните колени и удерживайте гантели под плечами.",
+        "С небольшим сгибом локтей разведите руки в стороны.",
+        "Верните их перед собой без ускорения."
+      ],
+      "mistakes": [
+        "Сгибание локтей превращает разведение в тягу."
+      ],
+      "safety": [
+        "Завершите повтор до того, как потребуется раскачать корпус."
+      ],
+      "substitutes": [
+        "reverse_pec_deck"
+      ],
+      "rationale": "Дополнительное движение для задних дельт. Уверенность в выборе варианта для шаблона — умеренные данные о типе движения, мало данных о превосходстве конкретного варианта.",
+      "confidence": "MODERATE",
+      "sources": [
+        {
+          "title": "NSCA, Exercise Technique Manual for Resistance Training, 4-е изд.",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    }
+    ,
+    {
+      "id": "ez_curl",
+      "name": "Сгибание рук с EZ-грифом",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "BICEPS"
+      ],
+      "equipment": [
+        "EZ_BAR"
+      ],
+      "joints": [
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмитесь за изгибы грифа снизу в удобном положении.",
+        "Согните локти, удерживая корпус неподвижным.",
+        "Опускайте гриф плавно."
+      ],
+      "mistakes": [
+        "Раскачка тазом, перегиб кистей."
+      ],
+      "substitutes": [
+        "db_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "db_curl",
+      "name": "Сгибание рук с гантелями",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "BICEPS"
+      ],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Встаньте устойчиво, руки с гантелями по бокам.",
+        "Поднимите гантели ладонями вверх.",
+        "Опустите до удобного разгибания локтей."
+      ],
+      "mistakes": [
+        "Забрасывание веса плечом, шаг назад при подъёме."
+      ],
+      "substitutes": [
+        "ez_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "incline_curl",
+      "name": "Сгибание на наклонной скамье",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "BICEPS"
+      ],
+      "equipment": [
+        "DUMBBELLS",
+        "BENCH"
+      ],
+      "joints": [
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Сядьте с опорой спиной, гантели свободно висят по бокам.",
+        "Согните руки, сохраняя плечи примерно на месте.",
+        "Медленно опустите."
+      ],
+      "mistakes": [
+        "Выведение локтей вперёд, принудительный отвод рук далеко назад."
+      ],
+      "substitutes": [
+        "db_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "hammer_curl",
+      "name": "Молотковые сгибания",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "BICEPS"
+      ],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмите гантели ладонями друг к другу.",
+        "Подведите их к плечам, сохраняя нейтральный хват.",
+        "Опустите без раскачки."
+      ],
+      "mistakes": [
+        "Поворот ладони вверх, рывок корпусом."
+      ],
+      "substitutes": [
+        "reverse_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "overhead_extension",
+      "name": "Разгибание рук из-за головы на блоке",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "TRICEPS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "ELBOW",
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмите канат и встаньте спиной к блоку в устойчивую разножку.",
+        "Из положения с согнутыми локтями разогните руки над головой.",
+        "Верните канат за голову под контролем."
+      ],
+      "mistakes": [
+        "Избыточный прогиб, вес утягивает корпус назад."
+      ],
+      "substitutes": [
+        "pushdown"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        },
+        {
+          "title": "Maeo и соавт.",
+          "url": "https://doi.org/10.1080/17461391.2022.2100279"
+        }
+      ]
+    },
+    {
+      "id": "pushdown",
+      "name": "Разгибание рук на верхнем блоке",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "TRICEPS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "ELBOW",
+        "SHOULDER"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Встаньте перед блоком, возьмите канат или рукоять.",
+        "Разогните локти, сохраняя плечи у корпуса.",
+        "Дайте рукояти подняться без рывка."
+      ],
+      "mistakes": [
+        "Толчок корпусом, уход локтей далеко назад."
+      ],
+      "substitutes": [
+        "overhead_extension"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "close_grip_bench",
+      "name": "Жим лёжа узким хватом",
+      "group": "ARMS",
+      "primaryMuscles": [
+        "TRICEPS"
+      ],
+      "equipment": [
+        "BARBELL",
+        "BENCH"
+      ],
+      "joints": [
+        "ELBOW",
+        "SHOULDER"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Выставьте упоры, лягте на скамью и возьмите гриф примерно на ширине плеч.",
+        "Снимите штангу и опустите к груди с устойчивыми кистями.",
+        "Выжмите вверх, сохраняя опору стоп и таза."
+      ],
+      "mistakes": [
+        "Слишком тесный хват с заломом кистей, отскок от груди. Проверьте положение упоров пустым грифом."
+      ],
+      "substitutes": [
+        "dips"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "wrist_curl",
+      "name": "Сгибание запястий с гантелями",
+      "group": "FOREARMS",
+      "primaryMuscles": [
+        "FOREARMS"
+      ],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "WRIST"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Сядьте, положите предплечья на бёдра ладонями вверх, кисти за краем колен.",
+        "Поднимите гантели движением кистей.",
+        "Плавно опустите в удобной амплитуде."
+      ],
+      "mistakes": [
+        "Подъём предплечий, выскальзывание гантели."
+      ],
+      "substitutes": [
+        "cable_wrist_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "cable_wrist_curl",
+      "name": "Сгибание запястий на нижнем блоке",
+      "group": "FOREARMS",
+      "primaryMuscles": [
+        "FOREARMS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "WRIST"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Сядьте лицом к блоку с рукоятью в ладонях, предплечья опираются на бёдра.",
+        "Согните кисти, сохраняя локти неподвижными.",
+        "Вернитесь под контролем."
+      ],
+      "mistakes": [
+        "Натяжение троса сдвигает предплечья, рывок кистями."
+      ],
+      "substitutes": [
+        "wrist_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "reverse_curl",
+      "name": "Сгибание рук обратным хватом",
+      "group": "FOREARMS",
+      "primaryMuscles": [
+        "FOREARMS"
+      ],
+      "equipment": [
+        "EZ_BAR"
+      ],
+      "joints": [
+        "ELBOW",
+        "WRIST"
+      ],
+      "loadType": "PLATES",
+      "difficulty": "LOW",
+      "technique": [
+        "Возьмите EZ-гриф хватом сверху.",
+        "Согните локти, сохраняя кисти на линии предплечий.",
+        "Опустите вес плавно."
+      ],
+      "mistakes": [
+        "Сгибание кистей, толчок тазом."
+      ],
+      "substitutes": [
+        "hammer_curl"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "farmer_walk",
+      "name": "Прогулка фермера",
+      "group": "FOREARMS",
+      "primaryMuscles": [
+        "FOREARMS"
+      ],
+      "equipment": [
+        "DUMBBELLS"
+      ],
+      "joints": [
+        "WRIST",
+        "SHOULDER",
+        "HIP",
+        "KNEE"
+      ],
+      "loadType": "DUMBBELLS",
+      "difficulty": "LOW",
+      "technique": [
+        "Освободите прямой проход, поднимите две гантели с устойчивой опоры.",
+        "Идите ровными шагами, удерживая гантели по бокам.",
+        "Остановитесь и опустите их под контролем."
+      ],
+      "mistakes": [
+        "Спешка на повороте, продолжение ходьбы при разжимающихся пальцах."
+      ],
+      "substitutes": [
+        "dead_hang"
+      ],
+      "rationale": "Переноска двух гантелей тренирует удержание груза при ходьбе. Запись — вес одной гантели и дистанция.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA Coach — Farmer’s Walk (рис. 1)",
+          "url": "https://dxpprod.nsca.com/education/articles/nsca-coach/increase-hip-and-trunk-stability-with-loaded-carries/"
+        }
+      ]
+    },
+    {
+      "id": "dead_hang",
+      "name": "Вис на турнике",
+      "group": "FOREARMS",
+      "primaryMuscles": [
+        "FOREARMS"
+      ],
+      "equipment": [
+        "PULL_UP_BAR"
+      ],
+      "joints": [
+        "WRIST",
+        "SHOULDER"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "С подставки возьмитесь закрытым хватом за перекладину.",
+        "Постепенно перенесите вес на руки, сохраняя комфорт в плечах.",
+        "Верните ноги на опору до ослабления хвата."
+      ],
+      "mistakes": [
+        "Запрыгивание на слишком высокую перекладину, раскачка."
+      ],
+      "substitutes": [
+        "farmer_walk"
+      ],
+      "rationale": "Удержание на время.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "cable_crunch",
+      "name": "Скручивания на верхнем блоке",
+      "group": "CORE",
+      "primaryMuscles": [
+        "ABS"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "LOWER_BACK"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Встаньте на колени у верхнего блока, концы каната у головы.",
+        "Приблизьте рёбра к тазу, удерживая положение бёдер.",
+        "Плавно развернитесь обратно."
+      ],
+      "mistakes": [
+        "Тяга руками, наклон только за счёт тазобедренных суставов."
+      ],
+      "substitutes": [
+        "reverse_crunch"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "knee_raise",
+      "name": "Подъём коленей в упоре",
+      "group": "CORE",
+      "primaryMuscles": [
+        "ABS"
+      ],
+      "equipment": [
+        "DIP_BARS"
+      ],
+      "joints": [
+        "HIP",
+        "SHOULDER"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "MEDIUM",
+      "technique": [
+        "Установите предплечья на подушки стойки, удерживайте корпус.",
+        "Поднимите согнутые колени и слегка подкрутите таз.",
+        "Опустите ноги, погасив раскачку."
+      ],
+      "mistakes": [
+        "Мах ногами, проседание в плечах. Прямые ноги увеличивают рычаг."
+      ],
+      "substitutes": [
+        "reverse_crunch"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "reverse_crunch",
+      "name": "Обратные скручивания",
+      "group": "CORE",
+      "primaryMuscles": [
+        "ABS"
+      ],
+      "equipment": [
+        "BODYWEIGHT"
+      ],
+      "joints": [
+        "LOWER_BACK"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "Лягте на коврик, согните ноги.",
+        "Подкрутите таз к рёбрам так, чтобы крестец немного поднялся.",
+        "Опустите таз плавно."
+      ],
+      "mistakes": [
+        "Заброс ног за голову, сильный толчок руками."
+      ],
+      "substitutes": [
+        "cable_crunch"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "plank",
+      "name": "Планка на предплечьях",
+      "group": "CORE",
+      "primaryMuscles": [
+        "ABS"
+      ],
+      "equipment": [
+        "BODYWEIGHT"
+      ],
+      "joints": [
+        "LOWER_BACK"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "Поставьте локти под плечи и обопритесь носками в пол.",
+        "Удерживайте туловище и таз на одной линии, спокойно дышите.",
+        "Завершите удержание, опустив колени."
+      ],
+      "mistakes": [
+        "Провисание поясницы, задержка дыхания."
+      ],
+      "substitutes": [
+        "side_plank"
+      ],
+      "rationale": "Удержание на время.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "side_plank",
+      "name": "Боковая планка",
+      "group": "CORE",
+      "primaryMuscles": [
+        "OBLIQUES"
+      ],
+      "equipment": [
+        "BODYWEIGHT"
+      ],
+      "joints": [
+        "LOWER_BACK"
+      ],
+      "loadType": "BODYWEIGHT",
+      "difficulty": "LOW",
+      "technique": [
+        "Лягте на бок, локоть под плечом.",
+        "Поднимите таз с опорой на стопы или согнутые колени.",
+        "Удержите положение, опуститесь и смените сторону."
+      ],
+      "mistakes": [
+        "Завал плеча вперёд, провисание таза."
+      ],
+      "substitutes": [
+        "pallof_press"
+      ],
+      "rationale": "Удержание на время.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "pallof_press",
+      "name": "Пресс Паллофа",
+      "group": "CORE",
+      "primaryMuscles": [
+        "OBLIQUES"
+      ],
+      "equipment": [
+        "CABLE"
+      ],
+      "joints": [
+        "LOWER_BACK"
+      ],
+      "loadType": "STACK",
+      "difficulty": "LOW",
+      "technique": [
+        "Встаньте боком к блоку, рукоять двумя руками перед грудью.",
+        "Выпрямите руки перед собой, удерживая грудь и таз направленными вперёд.",
+        "Верните рукоять и повторите другой стороной."
+      ],
+      "mistakes": [
+        "Разворот вслед за тросом, слишком узкая стойка."
+      ],
+      "substitutes": [
+        "side_plank"
+      ],
+      "rationale": "Дополнительное упражнение для выбранной группы мышц.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "NSCA — Exercise Technique Manual for Resistance Training",
+          "url": "https://us.humankinetics.com/products/exercise-technique-manual-for-resistance-training-4th-edition-with-hkpropel-online-video"
+        }
+      ]
+    },
+    {
+      "id": "treadmill",
+      "name": "Беговая дорожка",
+      "group": "CARDIO",
+      "primaryMuscles": [
+        "CARDIOVASCULAR"
+      ],
+      "equipment": [
+        "TREADMILL"
+      ],
+      "joints": [],
+      "loadType": "CARDIO",
+      "difficulty": "LOW",
+      "technique": [
+        "Закрепите аварийный ключ согласно инструкции дорожки.",
+        "Начните с медленной ходьбы и выберите комфортные настройки.",
+        "Замедлите полотно перед остановкой."
+      ],
+      "mistakes": [
+        "Сход с движущегося полотна, резкое повышение скорости."
+      ],
+      "substitutes": [
+        "bike"
+      ],
+      "rationale": "Запись аэробной активности в минутах.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "Решение Apexi №19 — запись кардио"
+        }
+      ]
+    },
+    {
+      "id": "bike",
+      "name": "Велотренажёр",
+      "group": "CARDIO",
+      "primaryMuscles": [
+        "CARDIOVASCULAR"
+      ],
+      "equipment": [
+        "CARDIO_MACHINE"
+      ],
+      "joints": [],
+      "loadType": "CARDIO",
+      "difficulty": "LOW",
+      "technique": [
+        "Настройте седло так, чтобы в дальней точке нога оставалась слегка согнутой.",
+        "Закрепите стопы и начните спокойно крутить педали.",
+        "Снизьте темп перед сходом."
+      ],
+      "mistakes": [
+        "Раскачивание таза из-за слишком высокого седла."
+      ],
+      "substitutes": [
+        "elliptical"
+      ],
+      "rationale": "Запись аэробной активности в минутах.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "Решение Apexi №19 — запись кардио"
+        }
+      ]
+    },
+    {
+      "id": "elliptical",
+      "name": "Эллиптический тренажёр",
+      "group": "CARDIO",
+      "primaryMuscles": [
+        "CARDIOVASCULAR"
+      ],
+      "equipment": [
+        "CARDIO_MACHINE"
+      ],
+      "joints": [],
+      "loadType": "CARDIO",
+      "difficulty": "LOW",
+      "technique": [
+        "Держась за неподвижные рукояти, встаньте на педали.",
+        "Начните плавный шаг и выберите удобное сопротивление.",
+        "Сойдите после остановки педалей."
+      ],
+      "mistakes": [
+        "Перенос всего веса на рукояти, сход на ходу."
+      ],
+      "substitutes": [
+        "treadmill"
+      ],
+      "rationale": "Запись аэробной активности в минутах.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "Решение Apexi №19 — запись кардио"
+        }
+      ]
+    },
+    {
+      "id": "rower",
+      "name": "Гребной тренажёр",
+      "group": "CARDIO",
+      "primaryMuscles": [
+        "CARDIOVASCULAR"
+      ],
+      "equipment": [
+        "CARDIO_MACHINE"
+      ],
+      "joints": [],
+      "loadType": "CARDIO",
+      "difficulty": "LOW",
+      "technique": [
+        "Подгоните ремни под стопы и возьмите рукоять.",
+        "Начните гребок ногами, затем слегка отклоните корпус и подтяните рукоять к нижним рёбрам.",
+        "При возврате сначала выпрямите руки, затем наклонитесь от таза и согните колени."
+      ],
+      "mistakes": [
+        "Раннее сгибание рук, колени мешают рукояти на возврате."
+      ],
+      "substitutes": [
+        "bike"
+      ],
+      "rationale": "Запись аэробной активности в минутах.",
+      "confidence": "LOW",
+      "sources": [
+        {
+          "title": "Concept2 — Indoor Rowing Technique",
+          "url": "https://www.concept2.com/training/rowing-technique"
+        }
+      ]
+    }
   ]
 }
