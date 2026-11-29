@@ -22,13 +22,12 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val catalog = assets.open(io.github.yakov008.apexi.data.content.ExerciseContent.ASSET_PATH)
+            .bufferedReader().use { io.github.yakov008.apexi.data.content.ExerciseContent.parse(it.readText()) }
         setContent {
             ApexiTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    WelcomeScreen(
-                        versionName = BuildConfigValues.versionName(this),
-                        modifier = Modifier.padding(innerPadding),
-                    )
+                    CatalogScreen(catalog, Modifier.padding(innerPadding))
                 }
             }
         }

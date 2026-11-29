@@ -1,6 +1,7 @@
-// Android library: local database (Room) and bundled content. Room is added in step M2.
+// Android library: bundled content (exercises, templates) and, from step M2, the Room database.
 plugins {
     alias(libs.plugins.android.library)
+    alias(libs.plugins.kotlin.serialization)
 }
 
 android {
@@ -17,6 +18,15 @@ android {
     }
 }
 
+// Content tests read the bundled JSON from disk; declare it so they rerun when content changes.
+tasks.withType<Test>().configureEach {
+    inputs.dir("src/main/assets").withPropertyName("bundledContent")
+}
+
 dependencies {
-    implementation(project(":domain"))
+    api(project(":domain"))
+    implementation(libs.kotlinx.serialization.json)
+
+    testImplementation(libs.kotlin.test.junit)
+    testImplementation(libs.junit)
 }
