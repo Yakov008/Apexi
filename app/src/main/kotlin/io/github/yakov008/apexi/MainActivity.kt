@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ApexiTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    CatalogScreen(catalog, Modifier.padding(innerPadding))
+                    DiaryHome(catalog, io.github.yakov008.apexi.data.workout.WorkoutDatabase.get(this).workouts(), Modifier.padding(innerPadding))
                 }
             }
         }

@@ -1,5 +1,6 @@
 // Android library: bundled content (exercises, templates) and, from step M2, the Room database.
 plugins {
+    id("com.google.devtools.ksp") version "2.3.12"
     alias(libs.plugins.android.library)
     alias(libs.plugins.kotlin.serialization)
 }
@@ -24,6 +25,8 @@ tasks.withType<Test>().configureEach {
 }
 
 dependencies {
+    api("androidx.room:room-runtime:2.8.5")
+    ksp("androidx.room:room-compiler:2.8.5")
     api(project(":domain"))
     implementation(libs.kotlinx.serialization.json)
 
