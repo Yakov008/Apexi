@@ -17,6 +17,11 @@ import kotlinx.coroutines.launch
 @Composable
 internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modifier) {
     var showCatalog by rememberSaveable { mutableStateOf(false) }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
+    if (showHistory) {
+        HistoryScreen(dao, catalog, modifier) { showHistory = false }
+        return
+    }
     if (showCatalog) {
         BackHandler { showCatalog = false }
         Column(modifier) {
@@ -29,7 +34,10 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
     val scope = rememberCoroutineScope()
     Column(modifier.fillMaxSize().padding(16.dp)) {
         Text("Дневник тренировок", style = MaterialTheme.typography.headlineMedium)
-        TextButton(onClick = { showCatalog = true }) { Text("Каталог упражнений") }
+        Row {
+            TextButton(onClick = { showCatalog = true }) { Text("Каталог упражнений") }
+            TextButton(onClick = { showHistory = true }) { Text("История") }
+        }
         val workout = active
         if (workout == null) {
             Button(onClick = { scope.launch { dao.start() } }) { Text("Начать свободную тренировку") }
@@ -50,6 +58,18 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
     var reps by rememberSaveable(selected) { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
+    fun save(entry: SetEntry) {
+        if (saving) return
+        saving = true
+        scope.launch {
+            try {
+                dao.record(entry)
+                error = false
+            } catch (e: android.database.SQLException) {
+                error = true
+            } finally { saving = false }
+        }
+    }
     if (picking) {
         BackHandler { picking = false }
         TextButton(onClick = { picking = false }) { Text("Назад к тренировке") }
@@ -69,6 +89,15 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
             OutlinedButton(onClick = { query = ""; picking = true }) { Text("Выбрать упражнение") }
         }
         val exercise = catalog.find(selected)
+        val repeatId = exercise?.id ?: entries.lastOrNull()?.exerciseId
+        if (repeatId != null) item(key = "repeat_$repeatId") {
+            val previous by remember(dao, repeatId) { dao.latest(repeatId) }.collectAsState(initial = null)
+            previous?.let { last ->
+                OutlinedButton(enabled = !saving, onClick = {
+                    save(last.copy(id = 0, workoutId = id))
+                }) { Text("Повторить: ${catalog.find(repeatId)?.name} · ${last.kg} кг × ${last.reps}") }
+            }
+        }
         if (exercise != null) item {
             Text(exercise.name, style = MaterialTheme.typography.titleLarge)
             val label = when {
@@ -86,19 +115,11 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
             Button(enabled = !saving && kg != null && kg.isFinite() && kg >= 0 && count != null && count > 0,
                 onClick = {
                     if (!saving && kg != null && count != null) {
-                        saving = true
-                        scope.launch {
-                            try {
-                                dao.record(SetEntry(workoutId = id, exerciseId = exercise.id, kg = kg, reps = count))
-                                error = false
-                            } catch (e: android.database.SQLException) {
-                                error = true
-                            } finally { saving = false }
-                        }
+                        save(SetEntry(workoutId = id, exerciseId = exercise.id, kg = kg, reps = count))
                     }
                 }) { Text("Записать подход") }
-            if (error) Text("Не удалось сохранить подход. Попробуйте ещё раз.")
         }
+        if (error) item { Text("Не удалось сохранить подход. Попробуйте ещё раз.") }
         item { Text("Записано подходов: ${entries.size}") }
         items(entries, key = { it.id }) { entry ->
             Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
@@ -106,6 +127,39 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         item {
             OutlinedButton(enabled = !saving, onClick = { scope.launch { dao.finish(id, System.currentTimeMillis()) } }) {
                 Text("Завершить тренировку")
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: Modifier, close: () -> Unit) {
+    var selected by rememberSaveable { mutableStateOf<Long?>(null) }
+    val back = { if (selected == null) close() else selected = null }
+    BackHandler(onBack = back)
+    val workouts by remember(dao) { dao.history() }.collectAsState(initial = emptyList())
+    val date = remember { java.text.DateFormat.getDateTimeInstance() }
+    Column(modifier.fillMaxSize().padding(16.dp)) {
+        TextButton(onClick = back) { Text(if (selected == null) "К дневнику" else "К списку тренировок") }
+        Text("История тренировок", style = MaterialTheme.typography.headlineMedium)
+        val id = selected
+        if (id == null) {
+            if (workouts.isEmpty()) Text("Здесь появятся завершённые тренировки.")
+            LazyColumn {
+                items(workouts, key = { it.id }) { workout ->
+                    TextButton(onClick = { selected = workout.id }) {
+                        Text(date.format(java.util.Date(workout.startedAt)))
+                    }
+                }
+            }
+        } else {
+            val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
+            workouts.find { it.id == id }?.let { Text(date.format(java.util.Date(it.startedAt))) }
+            Text("Подходов: ${entries.size}")
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(entries, key = { it.id }) { entry ->
+                    Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+                }
             }
         }
     }

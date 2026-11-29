@@ -14,6 +14,12 @@ data class SetEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val worko
 
 @Dao
 abstract class WorkoutDao {
+    @Query("SELECT * FROM Workout WHERE endedAt IS NOT NULL ORDER BY endedAt DESC, id DESC")
+    abstract fun history(): Flow<List<Workout>>
+
+    @Query("SELECT * FROM SetEntry WHERE exerciseId = :exerciseId ORDER BY id DESC LIMIT 1")
+    abstract fun latest(exerciseId: String): Flow<SetEntry?>
+
     @Query("SELECT * FROM Workout WHERE endedAt IS NULL ORDER BY id DESC LIMIT 1")
     abstract fun active(): Flow<Workout?>
 
