@@ -50,6 +50,7 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
 @Composable
 private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
     val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
+    val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var picking by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -75,8 +76,8 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
     if (picking) {
         BackHandler { picking = false }
         TextButton(onClick = { picking = false }) { Text("Назад к тренировке") }
-        OutlinedTextField(query, { query = it }, label = { Text("Поиск силового упражнения") }, singleLine = true)
-        val matches = catalog.search(query).filter { it.loadType != LoadType.CARDIO &&
+        OutlinedTextField(query, { query = it }, label = { Text("Поиск упражнения") }, singleLine = true)
+        val matches = catalog.search(query).filter {
             it.id !in setOf("plank", "side_plank", "dead_hang", "farmer_walk") }
         if (matches.isEmpty()) Text("Подходящих упражнений нет")
         LazyColumn {
@@ -114,7 +115,23 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
                 }) { Text("Повторить: ${catalog.find(repeatId)?.name} · ${last.kg} кг × ${last.reps}") }
             }
         }
-        if (exercise != null) item {
+        if (exercise?.loadType == LoadType.CARDIO) item(key = exercise.id) {
+            CardioForm(exercise, saving) { minutes, speed, incline ->
+                if (!saving) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            dao.recordCardio(CardioEntry(workoutId = id, exerciseId = exercise.id,
+                                minutes = minutes, speed = speed, incline = incline))
+                            error = false
+                            selected = ""
+                        } catch (e: android.database.SQLException) {
+                            error = true
+                        } finally { saving = false }
+                    }
+                }
+            }
+        } else if (exercise != null) item {
             Text(exercise.name, style = MaterialTheme.typography.titleLarge)
             val label = when {
                 Equipment.ASSISTED_MACHINE in exercise.equipment -> "Противовес, кг"
@@ -152,7 +169,8 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
                     }
                 }) { Text("Записать подход") }
         }
-        if (error) item { Text("Не удалось сохранить подход. Попробуйте ещё раз.") }
+        if (error) item { Text("Не удалось сохранить запись. Попробуйте ещё раз.") }
+        items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
         item { Text("Записано подходов: ${entries.size}") }
         val lastByExercise = entries.associateBy { it.exerciseId }
         items(entries, key = { it.id }) { entry ->
@@ -193,6 +211,13 @@ private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: M
         Text("История тренировок", style = MaterialTheme.typography.headlineMedium)
         val id = selected
         if (id == null) {
+            val monday = java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)
+            val zone = java.time.ZoneId.systemDefault()
+            val minutes by remember(monday, zone, dao) {
+                dao.weeklyCardio(monday.atStartOfDay(zone).toInstant().toEpochMilli(),
+                    monday.plusWeeks(1).atStartOfDay(zone).toInstant().toEpochMilli())
+            }.collectAsState(initial = 0L)
+            Text("Кардио за неделю: $minutes мин")
             if (workouts.isEmpty()) Text("Здесь появятся завершённые тренировки.")
             LazyColumn {
                 items(workouts, key = { it.id }) { workout ->
@@ -203,9 +228,11 @@ private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: M
             }
         } else {
             val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
+            val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
             workouts.find { it.id == id }?.let { Text(date.format(java.util.Date(it.startedAt))) }
             Text("Подходов: ${entries.size}")
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
                 items(entries, key = { it.id }) { entry ->
                     Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
                     entry.rir?.let { Text("Запас: $it повт.") }

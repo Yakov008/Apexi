@@ -14,6 +14,22 @@ data class SetEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val worko
 
 @Dao
 abstract class WorkoutDao {
+    @Query("""SELECT COALESCE(SUM(c.minutes), 0) FROM CardioEntry c
+        JOIN Workout w ON w.id = c.workoutId WHERE w.endedAt >= :start AND w.endedAt < :end""")
+    abstract fun weeklyCardio(start: Long, end: Long): Flow<Long>
+
+    @Query("SELECT * FROM CardioEntry WHERE workoutId = :id ORDER BY id")
+    abstract fun cardio(id: Long): Flow<List<CardioEntry>>
+
+    @Insert protected abstract suspend fun insert(entry: CardioEntry)
+
+    @Transaction open suspend fun recordCardio(entry: CardioEntry) {
+        require(entry.minutes > 0)
+        require(entry.speed == null || entry.speed.isFinite() && entry.speed > 0)
+        require(entry.incline == null || entry.incline.isFinite())
+        check(activeId() == entry.workoutId)
+        insert(entry)
+    }
     @Query("SELECT * FROM Workout WHERE endedAt IS NOT NULL ORDER BY endedAt DESC, id DESC")
     abstract fun history(): Flow<List<Workout>>
 
@@ -55,7 +71,12 @@ abstract class WorkoutDao {
     abstract suspend fun finish(id: Long, time: Long)
 }
 
-@Database(entities = [Workout::class, SetEntry::class], version = 2, exportSchema = false)
+@Entity(foreignKeys = [ForeignKey(entity = Workout::class, parentColumns = ["id"], childColumns = ["workoutId"])],
+    indices = [Index("workoutId")])
+data class CardioEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val workoutId: Long,
+    val exerciseId: String, val minutes: Int, val speed: Double?, val incline: Double?)
+
+@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class], version = 3, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun workouts(): WorkoutDao
 
@@ -66,6 +87,14 @@ abstract class WorkoutDatabase : RoomDatabase() {
                 "workouts.db").addMigrations(object : androidx.room.migration.Migration(1, 2) {
                     override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                         db.execSQL("ALTER TABLE SetEntry ADD COLUMN rir INTEGER")
+                    }
+                }, object : androidx.room.migration.Migration(2, 3) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("""CREATE TABLE CardioEntry (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            workoutId INTEGER NOT NULL, exerciseId TEXT NOT NULL, minutes INTEGER NOT NULL,
+                            speed REAL, incline REAL, FOREIGN KEY(workoutId) REFERENCES Workout(id)
+                            ON UPDATE NO ACTION ON DELETE NO ACTION)""")
+                        db.execSQL("CREATE INDEX index_CardioEntry_workoutId ON CardioEntry(workoutId)")
                     }
                 }).build().also { instance = it }
         }
