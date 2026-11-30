@@ -14,6 +14,16 @@ data class SetEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val worko
 
 @Dao
 abstract class WorkoutDao {
+    @Query("SELECT * FROM MeasuredSet WHERE workoutId = :id ORDER BY id")
+    abstract fun measuredSets(id: Long): Flow<List<MeasuredSet>>
+
+    @Insert protected abstract suspend fun insert(entry: MeasuredSet)
+
+    @Transaction open suspend fun recordMeasured(entry: MeasuredSet) {
+        require(entry.valid())
+        check(activeId() == entry.workoutId)
+        insert(entry)
+    }
     @Query("""SELECT COALESCE(SUM(c.minutes), 0) FROM CardioEntry c
         JOIN Workout w ON w.id = c.workoutId WHERE w.endedAt >= :start AND w.endedAt < :end""")
     abstract fun weeklyCardio(start: Long, end: Long): Flow<Long>
@@ -76,7 +86,23 @@ abstract class WorkoutDao {
 data class CardioEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val workoutId: Long,
     val exerciseId: String, val minutes: Int, val speed: Double?, val incline: Double?)
 
-@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class], version = 3, exportSchema = false)
+@Entity(foreignKeys = [ForeignKey(entity = Workout::class, parentColumns = ["id"], childColumns = ["workoutId"])],
+    indices = [Index("workoutId")])
+data class MeasuredSet(@PrimaryKey(autoGenerate = true) val id: Long = 0, val workoutId: Long,
+    val exerciseId: String, val seconds: Int? = null, val side: String? = null,
+    val kgPerHand: Double? = null, val metres: Double? = null) {
+    fun valid(): Boolean = when (exerciseId) {
+        "farmer_walk" -> seconds == null && side == null &&
+            kgPerHand != null && kgPerHand.isFinite() && kgPerHand > 0 &&
+            metres != null && metres.isFinite() && metres > 0
+        "side_plank", "plank", "dead_hang" -> seconds != null && seconds > 0 &&
+            kgPerHand == null && metres == null &&
+            (if (exerciseId == "side_plank") side in listOf("left", "right") else side == null)
+        else -> false
+    }
+}
+
+@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 4, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun workouts(): WorkoutDao
 
@@ -95,6 +121,14 @@ abstract class WorkoutDatabase : RoomDatabase() {
                             speed REAL, incline REAL, FOREIGN KEY(workoutId) REFERENCES Workout(id)
                             ON UPDATE NO ACTION ON DELETE NO ACTION)""")
                         db.execSQL("CREATE INDEX index_CardioEntry_workoutId ON CardioEntry(workoutId)")
+                    }
+                }, object : androidx.room.migration.Migration(3, 4) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("""CREATE TABLE MeasuredSet (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                            workoutId INTEGER NOT NULL, exerciseId TEXT NOT NULL, seconds INTEGER, side TEXT,
+                            kgPerHand REAL, metres REAL, FOREIGN KEY(workoutId) REFERENCES Workout(id)
+                            ON UPDATE NO ACTION ON DELETE NO ACTION)""")
+                        db.execSQL("CREATE INDEX index_MeasuredSet_workoutId ON MeasuredSet(workoutId)")
                     }
                 }).build().also { instance = it }
         }

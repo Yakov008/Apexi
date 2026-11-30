@@ -51,6 +51,7 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
 private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
     val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
     val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
+    val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var picking by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
@@ -77,8 +78,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         BackHandler { picking = false }
         TextButton(onClick = { picking = false }) { Text("Назад к тренировке") }
         OutlinedTextField(query, { query = it }, label = { Text("Поиск упражнения") }, singleLine = true)
-        val matches = catalog.search(query).filter {
-            it.id !in setOf("plank", "side_plank", "dead_hang", "farmer_walk") }
+        val matches = catalog.search(query)
         if (matches.isEmpty()) Text("Подходящих упражнений нет")
         LazyColumn {
             items(matches, key = { it.id }) { exercise ->
@@ -131,6 +131,21 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
                     }
                 }
             }
+        } else if (exercise != null && exercise.id in setOf("plank","dead_hang","side_plank","farmer_walk")) item(key = exercise.id) {
+            MeasuredForm(id, exercise, saving) { entry ->
+                if (!saving) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            dao.recordMeasured(entry)
+                            error = false
+                            restStarted = android.os.SystemClock.elapsedRealtime()
+                        } catch (e: android.database.SQLException) {
+                            error = true
+                        } finally { saving = false }
+                    }
+                }
+            }
         } else if (exercise != null) item {
             Text(exercise.name, style = MaterialTheme.typography.titleLarge)
             val label = when {
@@ -171,7 +186,8 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         }
         if (error) item { Text("Не удалось сохранить запись. Попробуйте ещё раз.") }
         items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
-        item { Text("Записано подходов: ${entries.size}") }
+        items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
+        item { Text("Записано подходов: ${entries.size + measured.size}") }
         val lastByExercise = entries.associateBy { it.exerciseId }
         items(entries, key = { it.id }) { entry ->
             Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
@@ -230,9 +246,11 @@ private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: M
             val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
             val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
             workouts.find { it.id == id }?.let { Text(date.format(java.util.Date(it.startedAt))) }
-            Text("Подходов: ${entries.size}")
+            val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
+            Text("Подходов: ${entries.size + measured.size}")
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
+                items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
                 items(entries, key = { it.id }) { entry ->
                     Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
                     entry.rir?.let { Text("Запас: $it повт.") }
