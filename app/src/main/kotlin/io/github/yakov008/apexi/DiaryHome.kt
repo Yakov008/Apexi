@@ -154,8 +154,24 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         }
         if (error) item { Text("Не удалось сохранить подход. Попробуйте ещё раз.") }
         item { Text("Записано подходов: ${entries.size}") }
+        val lastByExercise = entries.associateBy { it.exerciseId }
         items(entries, key = { it.id }) { entry ->
             Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+            if (lastByExercise[entry.exerciseId]?.id == entry.id) {
+                var expanded by remember { mutableStateOf(false) }
+                TextButton(onClick = { expanded = true }) {
+                    Text(entry.rir?.let { "Запас: $it повт." } ?: "Указать запас повторов")
+                }
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    DropdownMenuItem(text = { Text("Сколько ещё могли сделать?") }, enabled = false, onClick = {})
+                    for (value in listOf(0, 1, 2, 3, 4, 5, null)) {
+                        DropdownMenuItem(text = { Text(value?.let { "$it" } ?: "Не указан") }, onClick = {
+                            expanded = false
+                            scope.launch { dao.setLastReserve(entry.id, id, entry.exerciseId, value) }
+                        })
+                    }
+                }
+            }
         }
         item {
             OutlinedButton(enabled = !saving, onClick = { scope.launch { dao.finish(id, System.currentTimeMillis()) } }) {
@@ -192,6 +208,7 @@ private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: M
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(entries, key = { it.id }) { entry ->
                     Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+                    entry.rir?.let { Text("Запас: $it повт.") }
                 }
             }
         }
