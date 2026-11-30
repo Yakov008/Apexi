@@ -58,12 +58,14 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
     var reps by rememberSaveable(selected) { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf(false) }
+    var restStarted by rememberSaveable(id) { mutableStateOf<Long?>(null) }
     fun save(entry: SetEntry) {
         if (saving) return
         saving = true
         scope.launch {
             try {
                 dao.record(entry)
+                restStarted = android.os.SystemClock.elapsedRealtime()
                 error = false
             } catch (e: android.database.SQLException) {
                 error = true
@@ -85,6 +87,20 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         return
     }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        restStarted?.let { start ->
+            item(key = "rest") {
+                val seconds by produceState(0L, start) {
+                    while (true) {
+                        value = (android.os.SystemClock.elapsedRealtime() - start).coerceAtLeast(0) / 1000
+                        kotlinx.coroutines.delay(500)
+                    }
+                }
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text("Отдых %d:%02d".format(seconds / 60, seconds % 60))
+                    TextButton(onClick = { restStarted = null }) { Text("Скрыть") }
+                }
+            }
+        }
         item {
             OutlinedButton(onClick = { query = ""; picking = true }) { Text("Выбрать упражнение") }
         }
@@ -108,8 +124,25 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
             }
             OutlinedTextField(weight, { weight = it }, label = { Text(label) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            val currentWeight = weight.replace(',', '.').toBigDecimalOrNull()
+            val weights = if (exercise.loadType == LoadType.DUMBBELLS)
+                ((0..10) + (12..30 step 2) + listOf(34, 38, 40)).map { it.toBigDecimal() }
+            else emptyList()
+            val step = java.math.BigDecimal("2.5")
+            val base = currentWeight ?: java.math.BigDecimal.ZERO
+            val lower = weights.lastOrNull { it < base } ?: (base - step).max(java.math.BigDecimal.ZERO)
+            val higher = weights.firstOrNull { it > base } ?: (base + step)
+            Row {
+                TextButton(enabled = base.signum() > 0, onClick = { weight = lower.stripTrailingZeros().toPlainString() }) { Text("− вес") }
+                TextButton(onClick = { weight = higher.stripTrailingZeros().toPlainString() }) { Text("+ вес") }
+            }
             OutlinedTextField(reps, { reps = it }, label = { Text("Повторы") }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+            val entered = reps.toIntOrNull() ?: 0
+            Row {
+                TextButton(enabled = entered > 1, onClick = { reps = (entered - 1).toString() }) { Text("− повтор") }
+                TextButton(enabled = entered < Int.MAX_VALUE, onClick = { reps = (entered + 1).toString() }) { Text("+ повтор") }
+            }
             val kg = weight.trim().replace(',', '.').toDoubleOrNull()
             val count = reps.toIntOrNull()
             Button(enabled = !saving && kg != null && kg.isFinite() && kg >= 0 && count != null && count > 0,
