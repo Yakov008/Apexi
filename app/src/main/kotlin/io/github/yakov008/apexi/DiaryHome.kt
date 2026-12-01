@@ -1,0 +1,261 @@
+package io.github.yakov008.apexi
+
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.*
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
+import io.github.yakov008.apexi.data.workout.*
+import io.github.yakov008.apexi.domain.exercise.*
+import kotlinx.coroutines.launch
+
+@Composable
+internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modifier) {
+    var showCatalog by rememberSaveable { mutableStateOf(false) }
+    var showHistory by rememberSaveable { mutableStateOf(false) }
+    if (showHistory) {
+        HistoryScreen(dao, catalog, modifier) { showHistory = false }
+        return
+    }
+    if (showCatalog) {
+        BackHandler { showCatalog = false }
+        Column(modifier) {
+            TextButton(onClick = { showCatalog = false }) { Text("К дневнику") }
+            CatalogScreen(catalog, Modifier)
+        }
+        return
+    }
+    val active by remember(dao) { dao.active() }.collectAsState(initial = null)
+    val scope = rememberCoroutineScope()
+    Column(modifier.fillMaxSize().padding(16.dp)) {
+        Text("Дневник тренировок", style = MaterialTheme.typography.headlineMedium)
+        Row {
+            TextButton(onClick = { showCatalog = true }) { Text("Каталог упражнений") }
+            TextButton(onClick = { showHistory = true }) { Text("История") }
+        }
+        val workout = active
+        if (workout == null) {
+            Button(onClick = { scope.launch { dao.start() } }) { Text("Начать свободную тренировку") }
+        } else key(workout.id) {
+            WorkoutEditor(workout.id, catalog, dao)
+        }
+    }
+}
+
+@Composable
+private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
+    val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
+    val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
+    val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
+    val scope = rememberCoroutineScope()
+    var picking by rememberSaveable { mutableStateOf(false) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var selected by rememberSaveable { mutableStateOf("") }
+    var weight by rememberSaveable(selected) { mutableStateOf("0") }
+    var reps by rememberSaveable(selected) { mutableStateOf("") }
+    var saving by remember { mutableStateOf(false) }
+    var error by remember { mutableStateOf(false) }
+    var restStarted by rememberSaveable(id) { mutableStateOf<Long?>(null) }
+    fun save(entry: SetEntry) {
+        if (saving) return
+        saving = true
+        scope.launch {
+            try {
+                dao.record(entry)
+                restStarted = android.os.SystemClock.elapsedRealtime()
+                error = false
+            } catch (e: android.database.SQLException) {
+                error = true
+            } finally { saving = false }
+        }
+    }
+    if (picking) {
+        BackHandler { picking = false }
+        TextButton(onClick = { picking = false }) { Text("Назад к тренировке") }
+        OutlinedTextField(query, { query = it }, label = { Text("Поиск упражнения") }, singleLine = true)
+        val matches = catalog.search(query)
+        if (matches.isEmpty()) Text("Подходящих упражнений нет")
+        LazyColumn {
+            items(matches, key = { it.id }) { exercise ->
+                TextButton(onClick = { selected = exercise.id; picking = false }) { Text(exercise.name) }
+            }
+        }
+        return
+    }
+    LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        restStarted?.let { start ->
+            item(key = "rest") {
+                val seconds by produceState(0L, start) {
+                    while (true) {
+                        value = (android.os.SystemClock.elapsedRealtime() - start).coerceAtLeast(0) / 1000
+                        kotlinx.coroutines.delay(500)
+                    }
+                }
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text("Отдых %d:%02d".format(seconds / 60, seconds % 60))
+                    TextButton(onClick = { restStarted = null }) { Text("Скрыть") }
+                }
+            }
+        }
+        item {
+            OutlinedButton(onClick = { query = ""; picking = true }) { Text("Выбрать упражнение") }
+        }
+        val exercise = catalog.find(selected)
+        val repeatId = exercise?.id ?: entries.lastOrNull()?.exerciseId
+        if (repeatId != null) item(key = "repeat_$repeatId") {
+            val previous by remember(dao, repeatId) { dao.latest(repeatId) }.collectAsState(initial = null)
+            previous?.let { last ->
+                OutlinedButton(enabled = !saving, onClick = {
+                    save(last.copy(id = 0, workoutId = id))
+                }) { Text("Повторить: ${catalog.find(repeatId)?.name} · ${last.kg} кг × ${last.reps}") }
+            }
+        }
+        if (exercise?.loadType == LoadType.CARDIO) item(key = exercise.id) {
+            CardioForm(exercise, saving) { minutes, speed, incline ->
+                if (!saving) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            dao.recordCardio(CardioEntry(workoutId = id, exerciseId = exercise.id,
+                                minutes = minutes, speed = speed, incline = incline))
+                            error = false
+                            selected = ""
+                        } catch (e: android.database.SQLException) {
+                            error = true
+                        } finally { saving = false }
+                    }
+                }
+            }
+        } else if (exercise != null && exercise.id in setOf("plank","dead_hang","side_plank","farmer_walk")) item(key = exercise.id) {
+            MeasuredForm(id, exercise, saving) { entry ->
+                if (!saving) {
+                    saving = true
+                    scope.launch {
+                        try {
+                            dao.recordMeasured(entry)
+                            error = false
+                            restStarted = android.os.SystemClock.elapsedRealtime()
+                        } catch (e: android.database.SQLException) {
+                            error = true
+                        } finally { saving = false }
+                    }
+                }
+            }
+        } else if (exercise != null) item {
+            Text(exercise.name, style = MaterialTheme.typography.titleLarge)
+            val label = when {
+                Equipment.ASSISTED_MACHINE in exercise.equipment -> "Противовес, кг"
+                exercise.loadType == LoadType.DUMBBELLS -> "Вес одной гантели, кг"
+                exercise.loadType == LoadType.BODYWEIGHT -> "Дополнительный вес, кг"
+                else -> "Рабочий вес, кг"
+            }
+            OutlinedTextField(weight, { weight = it }, label = { Text(label) }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
+            val currentWeight = weight.replace(',', '.').toBigDecimalOrNull()
+            val weights = if (exercise.loadType == LoadType.DUMBBELLS)
+                ((0..10) + (12..30 step 2) + listOf(34, 38, 40)).map { it.toBigDecimal() }
+            else emptyList()
+            val step = java.math.BigDecimal("2.5")
+            val base = currentWeight ?: java.math.BigDecimal.ZERO
+            val lower = weights.lastOrNull { it < base } ?: (base - step).max(java.math.BigDecimal.ZERO)
+            val higher = weights.firstOrNull { it > base } ?: (base + step)
+            Row {
+                TextButton(enabled = base.signum() > 0, onClick = { weight = lower.stripTrailingZeros().toPlainString() }) { Text("− вес") }
+                TextButton(onClick = { weight = higher.stripTrailingZeros().toPlainString() }) { Text("+ вес") }
+            }
+            OutlinedTextField(reps, { reps = it }, label = { Text("Повторы") }, singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number))
+            val entered = reps.toIntOrNull() ?: 0
+            Row {
+                TextButton(enabled = entered > 1, onClick = { reps = (entered - 1).toString() }) { Text("− повтор") }
+                TextButton(enabled = entered < Int.MAX_VALUE, onClick = { reps = (entered + 1).toString() }) { Text("+ повтор") }
+            }
+            val kg = weight.trim().replace(',', '.').toDoubleOrNull()
+            val count = reps.toIntOrNull()
+            Button(enabled = !saving && kg != null && kg.isFinite() && kg >= 0 && count != null && count > 0,
+                onClick = {
+                    if (!saving && kg != null && count != null) {
+                        save(SetEntry(workoutId = id, exerciseId = exercise.id, kg = kg, reps = count))
+                    }
+                }) { Text("Записать подход") }
+        }
+        if (error) item { Text("Не удалось сохранить запись. Попробуйте ещё раз.") }
+        items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
+        items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
+        item { Text("Записано подходов: ${entries.size + measured.size}") }
+        val lastByExercise = entries.associateBy { it.exerciseId }
+        items(entries, key = { it.id }) { entry ->
+            Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+            if (lastByExercise[entry.exerciseId]?.id == entry.id) {
+                var expanded by remember { mutableStateOf(false) }
+                TextButton(onClick = { expanded = true }) {
+                    Text(entry.rir?.let { "Запас: $it повт." } ?: "Указать запас повторов")
+                }
+                DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+                    DropdownMenuItem(text = { Text("Сколько ещё могли сделать?") }, enabled = false, onClick = {})
+                    for (value in listOf(0, 1, 2, 3, 4, 5, null)) {
+                        DropdownMenuItem(text = { Text(value?.let { "$it" } ?: "Не указан") }, onClick = {
+                            expanded = false
+                            scope.launch { dao.setLastReserve(entry.id, id, entry.exerciseId, value) }
+                        })
+                    }
+                }
+            }
+        }
+        item {
+            OutlinedButton(enabled = !saving, onClick = { scope.launch { dao.finish(id, System.currentTimeMillis()) } }) {
+                Text("Завершить тренировку")
+            }
+        }
+    }
+}
+
+@Composable
+private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: Modifier, close: () -> Unit) {
+    var selected by rememberSaveable { mutableStateOf<Long?>(null) }
+    val back = { if (selected == null) close() else selected = null }
+    BackHandler(onBack = back)
+    val workouts by remember(dao) { dao.history() }.collectAsState(initial = emptyList())
+    val date = remember { java.text.DateFormat.getDateTimeInstance() }
+    Column(modifier.fillMaxSize().padding(16.dp)) {
+        TextButton(onClick = back) { Text(if (selected == null) "К дневнику" else "К списку тренировок") }
+        Text("История тренировок", style = MaterialTheme.typography.headlineMedium)
+        val id = selected
+        if (id == null) {
+            val monday = java.time.LocalDate.now().with(java.time.DayOfWeek.MONDAY)
+            val zone = java.time.ZoneId.systemDefault()
+            val minutes by remember(monday, zone, dao) {
+                dao.weeklyCardio(monday.atStartOfDay(zone).toInstant().toEpochMilli(),
+                    monday.plusWeeks(1).atStartOfDay(zone).toInstant().toEpochMilli())
+            }.collectAsState(initial = 0L)
+            Text("Кардио за неделю: $minutes мин")
+            if (workouts.isEmpty()) Text("Здесь появятся завершённые тренировки.")
+            LazyColumn {
+                items(workouts, key = { it.id }) { workout ->
+                    TextButton(onClick = { selected = workout.id }) {
+                        Text(date.format(java.util.Date(workout.startedAt)))
+                    }
+                }
+            }
+        } else {
+            val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
+            val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
+            workouts.find { it.id == id }?.let { Text(date.format(java.util.Date(it.startedAt))) }
+            val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
+            Text("Подходов: ${entries.size + measured.size}")
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
+                items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
+                items(entries, key = { it.id }) { entry ->
+                    Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+                    entry.rir?.let { Text("Запас: $it повт.") }
+                }
+            }
+        }
+    }
+}
