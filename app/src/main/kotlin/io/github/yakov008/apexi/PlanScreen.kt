@@ -1,0 +1,77 @@
+package io.github.yakov008.apexi
+
+import android.content.SharedPreferences
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.unit.dp
+import org.json.JSONArray
+
+@Composable
+internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, back: () -> Unit) {
+    val context = LocalContext.current
+    val plans = remember { context.assets.open("content/plans.json").bufferedReader().use { JSONArray(it.readText()) } }
+    val layouts = listOf("2 дня · Всё тело", "3 дня · Всё тело", "3 дня · Сплит", "4 дня · Верх / низ")
+    val goals = listOf("Мышечная масса", "Общая сила")
+    val focuses = listOf("Равномерно", "Ягодицы и ноги", "Верх тела")
+    var layout by rememberSaveable { mutableIntStateOf(prefs.getInt("layout", 2)) }
+    var goal by rememberSaveable { mutableIntStateOf(prefs.getInt("goal", 0)) }
+    var focus by rememberSaveable { mutableIntStateOf(prefs.getInt("focus", 0)) }
+    var editing by rememberSaveable { mutableStateOf(!prefs.contains("layout")) }
+    var day by rememberSaveable { mutableIntStateOf(0) }
+    BackHandler(onBack = back)
+    Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        TextButton(onClick = back) { Text("К результату анкеты") }
+        Text("Моя программа", style = MaterialTheme.typography.headlineMedium)
+        if (editing) {
+            PlanChoice("Цель", goals, goal) { goal = it }
+            PlanChoice("Расписание", layouts, layout) { layout = it }
+            PlanChoice("Акцент", focuses, focus) { focus = it }
+            Button(onClick = {
+                prefs.edit().putInt("layout", layout).putInt("goal", goal).putInt("focus", focus).apply()
+                day = 0
+                editing = false
+            }) { Text("Показать программу") }
+        } else {
+            Text("${layouts[layout]} · ${goals[goal]} · ${focuses[focus]}")
+            Text("Первые две недели оставляйте около 3 повторов в запасе. Перед первым тяжёлым упражнением сделайте разминочные подходы.")
+            if (cleared) Text("Оставляйте минимум 2 повтора в запасе во всех рабочих подходах.")
+            val days = plans.getJSONArray(layout)
+            PlanChoice("Тренировка", (0 until days.length()).map { days.getJSONObject(it).getString("title") }, day) { day = it }
+            val items = days.getJSONObject(day).getJSONArray("items")
+            var legDay = false
+            var upperDay = false
+            for (i in 0 until items.length()) {
+                val item = items.getJSONObject(i)
+                val name = item.getString("name")
+                legDay = legDay || name.contains("присед", true) || name.contains("жим ногами", true)
+                upperDay = upperDay || name.startsWith("Жим гантелей") || name.startsWith("Жим штанги")
+                val alt = if (goal == 1) item.optString("strength") else ""
+                val description = when {
+                    alt.isEmpty() -> "$name · ${item.getString("sets")}"
+                    alt.first().isDigit() -> "$name · $alt"
+                    else -> alt.replaceFirstChar { it.uppercase() }
+                }
+                Text("${i + 1}. $description")
+            }
+            if (focus == 1 && legDay) Text("Акцент по желанию · Хип-траст — 1 × 8–12")
+            if (focus == 2 && upperDay) Text("Акцент по желанию · Махи в стороны — 1 × 12–20")
+            TextButton(onClick = { editing = true }) { Text("Изменить программу") }
+        }
+    }
+}
+
+@Composable
+private fun PlanChoice(title: String, choices: List<String>, selected: Int, choose: (Int) -> Unit) {
+    Text(title, style = MaterialTheme.typography.titleMedium)
+    choices.forEachIndexed { index, text ->
+        FilterChip(selected = selected == index, onClick = { choose(index) }, label = { Text(text) })
+    }
+}

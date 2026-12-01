@@ -35,6 +35,15 @@ private val questions = listOf(
 internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: @Composable (Modifier) -> Unit) {
     var result by remember { mutableStateOf(prefs.getString("result", null)?.let(ScreeningResult::valueOf)) }
     var diaryOpen by rememberSaveable { mutableStateOf(false) }
+    var planOpen by rememberSaveable { mutableStateOf(false) }
+    val fresh = LocalDate.ofEpochDay(prefs.getLong("date", 0)).plusYears(1) > LocalDate.now()
+    var cleared by remember { mutableStateOf(prefs.getBoolean("cleared", false)) }
+    val eligible = fresh && (result == ScreeningResult.STANDARD ||
+        (result == ScreeningResult.CONSULT && cleared && prefs.getStringSet("joints", emptySet()).isNullOrEmpty()))
+    if (eligible && planOpen) {
+        PlanScreen(prefs, modifier, cleared) { planOpen = false }
+        return
+    }
     val answers = remember { mutableStateListOf<Boolean>() }
     val joints = remember { mutableStateListOf<String>() }
     var confirmed by remember { mutableStateOf(false) }
@@ -68,7 +77,15 @@ internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: 
                 Text("Прошёл год. Обновите ответы перед подбором программы.")
             if (result != ScreeningResult.ADULT_ONLY)
                 Button(onClick = { diaryOpen = true }) { Text("Открыть дневник") }
-            TextButton(onClick = { prefs.edit().clear().apply(); result = null }) { Text("Пройти заново") }
+            if (fresh && result == ScreeningResult.CONSULT && !cleared) {
+                TextButton(onClick = { prefs.edit().putBoolean("cleared", true).apply(); cleared = true }) {
+                    Text("Врач разрешил мне силовые тренировки")
+                }
+            }
+            if (eligible) Button(onClick = { planOpen = true }) { Text("Моя программа") }
+            if (result == ScreeningResult.CAUTION || (cleared && !prefs.getStringSet("joints", emptySet()).isNullOrEmpty()))
+                Text("Для подбора упражнений с учётом отмеченной травмы требуется индивидуальная проверка.")
+            TextButton(onClick = { prefs.edit().clear().apply(); cleared = false; planOpen = false; result = null }) { Text("Пройти заново") }
         } else if (answers.size < questions.size) {
             Text("Вопрос ${answers.size + 1} из ${questions.size}")
             Text(questions[answers.size])
@@ -90,7 +107,7 @@ internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: 
             }
             Text("Я ответил(а) честно и понимаю, что Apexi не заменяет консультацию врача.")
             Checkbox(checked = confirmed, onCheckedChange = { confirmed = it })
-            Button(enabled = confirmed, onClick = {
+            Button(enabled = confirmed && (!answers[13] || joints.isNotEmpty()), onClick = {
                 finish(screen(answers[0], answers.subList(1,7).any { it }, answers.subList(7,12).any { it }, answers[12], answers[13]))
             }) { Text("Посмотреть результат") }
             TextButton(onClick = { answers.removeAt(answers.lastIndex); confirmed = false }) { Text("Назад") }
