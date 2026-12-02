@@ -5,7 +5,7 @@ import androidx.room.*
 import kotlinx.coroutines.flow.Flow
 
 @Entity
-data class Workout(@PrimaryKey(autoGenerate = true) val id: Long = 0, val startedAt: Long, val endedAt: Long? = null)
+data class Workout(@PrimaryKey(autoGenerate = true) val id: Long = 0, val startedAt: Long, val endedAt: Long? = null, val plan: String? = null)
 
 @Entity(foreignKeys = [ForeignKey(entity = Workout::class, parentColumns = ["id"], childColumns = ["workoutId"])],
     indices = [Index("workoutId")])
@@ -70,6 +70,12 @@ abstract class WorkoutDao {
         if (activeId() == null) insert(Workout(startedAt = System.currentTimeMillis()))
     }
 
+    @Transaction open suspend fun startPlan(snapshot: String): Boolean {
+        if (activeId() != null) return false
+        insert(Workout(startedAt = System.currentTimeMillis(), plan = snapshot))
+        return true
+    }
+
     @Transaction open suspend fun record(entry: SetEntry) {
         require(entry.reps > 0 && entry.kg.isFinite() && entry.kg >= 0)
         check(activeId() == entry.workoutId)
@@ -102,7 +108,7 @@ data class MeasuredSet(@PrimaryKey(autoGenerate = true) val id: Long = 0, val wo
     }
 }
 
-@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 4, exportSchema = false)
+@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 5, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun workouts(): WorkoutDao
 
@@ -129,6 +135,10 @@ abstract class WorkoutDatabase : RoomDatabase() {
                             kgPerHand REAL, metres REAL, FOREIGN KEY(workoutId) REFERENCES Workout(id)
                             ON UPDATE NO ACTION ON DELETE NO ACTION)""")
                         db.execSQL("CREATE INDEX index_MeasuredSet_workoutId ON MeasuredSet(workoutId)")
+                    }
+                }, object : androidx.room.migration.Migration(4, 5) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("ALTER TABLE Workout ADD COLUMN plan TEXT")
                     }
                 }).build().also { instance = it }
         }

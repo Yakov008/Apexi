@@ -12,6 +12,7 @@ import androidx.compose.ui.unit.dp
 import io.github.yakov008.apexi.domain.ScreeningResult
 import io.github.yakov008.apexi.domain.screen
 import java.time.LocalDate
+import kotlinx.coroutines.launch
 
 private val questions = listOf(
     "Вам уже исполнилось 18 лет?",
@@ -41,7 +42,19 @@ internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: 
     val eligible = fresh && (result == ScreeningResult.STANDARD ||
         (result == ScreeningResult.CONSULT && cleared && prefs.getStringSet("joints", emptySet()).isNullOrEmpty()))
     if (eligible && planOpen) {
-        PlanScreen(prefs, modifier, cleared) { planOpen = false }
+        val dao = io.github.yakov008.apexi.data.workout.WorkoutDatabase.get(androidx.compose.ui.platform.LocalContext.current).workouts()
+        val scope = rememberCoroutineScope()
+        var conflict by remember { mutableStateOf(false) }
+        PlanScreen(prefs, modifier, cleared, onStart = { snapshot ->
+            scope.launch {
+                if (dao.startPlan(snapshot)) { planOpen = false; diaryOpen = true }
+                else conflict = true
+            }
+        }) { planOpen = false }
+        if (conflict) AlertDialog(onDismissRequest = { conflict = false },
+            text = { Text("Уже есть незавершённая тренировка. Её можно продолжить в дневнике.") },
+            confirmButton = { TextButton(onClick = { planOpen = false; diaryOpen = true }) { Text("В дневник") } },
+            dismissButton = { TextButton(onClick = { conflict = false }) { Text("Назад") } })
         return
     }
     val answers = remember { mutableStateListOf<Boolean>() }

@@ -6,32 +6,41 @@
         {
           "name": "Гакк-присед",
           "sets": "3×6–10",
-          "strength": "присед со штангой 3×3–6"
+          "strength": "присед со штангой 3×3–6",
+          "id": "hack_squat",
+          "strengthId": "back_squat"
         },
         {
           "name": "Жим гантелей лёжа",
           "sets": "3×6–10",
-          "strength": "жим штанги лёжа 3×3–6"
+          "strength": "жим штанги лёжа 3×3–6",
+          "id": "db_bench",
+          "strengthId": "bench_press"
         },
         {
           "name": "Тяга верхнего блока",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "lat_pulldown"
         },
         {
           "name": "Румынская тяга",
-          "sets": "2×8–10"
+          "sets": "2×8–10",
+          "id": "romanian_deadlift"
         },
         {
           "name": "Махи гантелями в стороны",
-          "sets": "2×12–20"
+          "sets": "2×12–20",
+          "id": "lateral_raise"
         },
         {
           "name": "Разгибание рук из-за головы",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "overhead_extension"
         },
         {
           "name": "Подъём на носки стоя",
-          "sets": "2×12–20"
+          "sets": "2×12–20",
+          "id": "standing_calf_raise"
         }
       ]
     },
@@ -40,32 +49,40 @@
       "items": [
         {
           "name": "Жим ногами",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "leg_press"
         },
         {
           "name": "Отжимания на брусьях",
-          "sets": "3×6–12"
+          "sets": "3×6–12",
+          "id": "dips"
         },
         {
           "name": "Тяга горизонтального блока",
           "sets": "3×8–12",
-          "strength": "тяга штанги в наклоне 3×3–6"
+          "strength": "тяга штанги в наклоне 3×3–6",
+          "id": "seated_row",
+          "strengthId": "bent_row"
         },
         {
           "name": "Сгибание ног сидя",
-          "sets": "3×10–15"
+          "sets": "3×10–15",
+          "id": "seated_leg_curl"
         },
         {
           "name": "Жим гантелей сидя над головой",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "db_overhead_press"
         },
         {
           "name": "Сгибание рук со штангой EZ",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "ez_curl"
         },
         {
           "name": "Скручивания на блоке",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "cable_crunch"
         }
       ]
     }
@@ -77,29 +94,38 @@
         {
           "name": "Гакк-присед",
           "sets": "3×6–10",
-          "strength": "присед 3×3–6"
+          "strength": "присед 3×3–6",
+          "id": "hack_squat",
+          "strengthId": "back_squat"
         },
         {
           "name": "Жим гантелей лёжа",
           "sets": "3×6–10",
-          "strength": "жим штанги 3×3–6"
+          "strength": "жим штанги 3×3–6",
+          "id": "db_bench",
+          "strengthId": "bench_press"
         },
         {
           "name": "Тяга горизонтального блока",
           "sets": "3×8–12",
-          "strength": "тяга в наклоне 3×3–6"
+          "strength": "тяга в наклоне 3×3–6",
+          "id": "seated_row",
+          "strengthId": "bent_row"
         },
         {
           "name": "Махи в стороны",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "lateral_raise"
         },
         {
           "name": "Сгибание ног сидя",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "seated_leg_curl"
         },
         {
           "name": "Сгибание рук EZ",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "ez_curl"
         }
       ]
     },
@@ -108,28 +134,35 @@
       "items": [
         {
           "name": "Румынская тяга",
-          "sets": "3×8–10"
+          "sets": "3×8–10",
+          "id": "romanian_deadlift"
         },
         {
           "name": "Жим гантелей сидя над головой",
           "sets": "3×8–12",
-          "strength": "жим штанги стоя 3×3–6"
+          "strength": "жим штанги стоя 3×3–6",
+          "id": "db_overhead_press",
+          "strengthId": "overhead_press"
         },
         {
           "name": "Тяга верхнего блока или подтягивания",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "lat_pulldown"
         },
         {
           "name": "Отжимания на брусьях",
-          "sets": "3×6–12"
+          "sets": "3×6–12",
+          "id": "dips"
         },
         {
           "name": "Подъём на носки стоя",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "standing_calf_raise"
         },
         {
           "name": "Разгибание рук из-за головы",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "overhead_extension"
         }
       ]
     },
@@ -138,31 +171,38 @@
       "items": [
         {
           "name": "Жим ногами или болгарские сплит-приседания",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "leg_press"
         },
         {
           "name": "Жим гантелей на наклонной",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "incline_db_press"
         },
         {
           "name": "Тяга гантели одной рукой",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "db_row"
         },
         {
           "name": "Сведения в кроссовере",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "cable_fly"
         },
         {
           "name": "Разгибание ног",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "leg_extension"
         },
         {
           "name": "Обратные разведения",
-          "sets": "2×12–20"
+          "sets": "2×12–20",
+          "id": "reverse_pec_deck"
         },
         {
           "name": "Скручивания на блоке",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "cable_crunch"
         }
       ]
     }
@@ -174,27 +214,34 @@
         {
           "name": "Жим гантелей лёжа",
           "sets": "3×6–10",
-          "strength": "жим штанги 3×3–6"
+          "strength": "жим штанги 3×3–6",
+          "id": "db_bench",
+          "strengthId": "bench_press"
         },
         {
           "name": "Жим гантелей на наклонной",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "incline_db_press"
         },
         {
           "name": "Отжимания на брусьях",
-          "sets": "3×6–12"
+          "sets": "3×6–12",
+          "id": "dips"
         },
         {
           "name": "Сведения в кроссовере",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "cable_fly"
         },
         {
           "name": "Сгибание рук EZ",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "ez_curl"
         },
         {
           "name": "Сгибание с гантелями на наклонной скамье",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "incline_curl"
         }
       ]
     },
@@ -203,32 +250,40 @@
       "items": [
         {
           "name": "Тяга верхнего блока или подтягивания",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "lat_pulldown"
         },
         {
           "name": "Тяга горизонтального блока",
           "sets": "3×8–12",
-          "strength": "тяга в наклоне 3×3–6"
+          "strength": "тяга в наклоне 3×3–6",
+          "id": "seated_row",
+          "strengthId": "bent_row"
         },
         {
           "name": "Тяга гантели одной рукой",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "db_row"
         },
         {
           "name": "Пуловер на верхнем блоке",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "cable_pullover"
         },
         {
           "name": "Разгибание рук из-за головы",
-          "sets": "3×10–15"
+          "sets": "3×10–15",
+          "id": "overhead_extension"
         },
         {
           "name": "Разгибание рук на верхнем блоке",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "pushdown"
         },
         {
           "name": "Скручивания на блоке",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "cable_crunch"
         }
       ]
     },
@@ -238,27 +293,34 @@
         {
           "name": "Гакк-присед",
           "sets": "4×6–10",
-          "strength": "присед 4×3–6"
+          "strength": "присед 4×3–6",
+          "id": "hack_squat",
+          "strengthId": "back_squat"
         },
         {
           "name": "Румынская тяга",
-          "sets": "3×8–10"
+          "sets": "3×8–10",
+          "id": "romanian_deadlift"
         },
         {
           "name": "Сгибание ног сидя",
-          "sets": "3×10–15"
+          "sets": "3×10–15",
+          "id": "seated_leg_curl"
         },
         {
           "name": "Подъём на носки стоя",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "standing_calf_raise"
         },
         {
           "name": "Жим гантелей сидя над головой",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "db_overhead_press"
         },
         {
           "name": "Махи в стороны",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "lateral_raise"
         }
       ]
     }
@@ -270,27 +332,34 @@
         {
           "name": "Жим штанги лёжа",
           "sets": "3×5–8",
-          "strength": "3×3–6"
+          "strength": "3×3–6",
+          "id": "bench_press",
+          "strengthId": "bench_press"
         },
         {
           "name": "Тяга штанги в наклоне или горизонтального блока",
-          "sets": "3×6–10"
+          "sets": "3×6–10",
+          "id": "bent_row"
         },
         {
           "name": "Жим гантелей сидя над головой",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "db_overhead_press"
         },
         {
           "name": "Тяга верхнего блока",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "lat_pulldown"
         },
         {
           "name": "Сгибание рук EZ",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "ez_curl"
         },
         {
           "name": "Разгибание рук из-за головы",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "overhead_extension"
         }
       ]
     },
@@ -300,23 +369,29 @@
         {
           "name": "Присед со штангой",
           "sets": "3×5–8",
-          "strength": "3×3–6"
+          "strength": "3×3–6",
+          "id": "back_squat",
+          "strengthId": "back_squat"
         },
         {
           "name": "Румынская тяга",
-          "sets": "3×8–10"
+          "sets": "3×8–10",
+          "id": "romanian_deadlift"
         },
         {
           "name": "Разгибание ног",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "leg_extension"
         },
         {
           "name": "Подъём на носки стоя",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "standing_calf_raise"
         },
         {
           "name": "Скручивания на блоке",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "cable_crunch"
         }
       ]
     },
@@ -325,31 +400,38 @@
       "items": [
         {
           "name": "Жим гантелей на наклонной",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "incline_db_press"
         },
         {
           "name": "Отжимания на брусьях",
-          "sets": "3×6–12"
+          "sets": "3×6–12",
+          "id": "dips"
         },
         {
           "name": "Тяга верхнего блока или подтягивания",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "lat_pulldown"
         },
         {
           "name": "Тяга гантели одной рукой",
-          "sets": "2×10–12"
+          "sets": "2×10–12",
+          "id": "db_row"
         },
         {
           "name": "Махи в стороны",
-          "sets": "3×12–20"
+          "sets": "3×12–20",
+          "id": "lateral_raise"
         },
         {
           "name": "Сведения в кроссовере",
-          "sets": "2×12–15"
+          "sets": "2×12–15",
+          "id": "cable_fly"
         },
         {
           "name": "Обратные разведения",
-          "sets": "2×12–20"
+          "sets": "2×12–20",
+          "id": "reverse_pec_deck"
         }
       ]
     },
@@ -358,23 +440,28 @@
       "items": [
         {
           "name": "Гакк-присед или жим ногами",
-          "sets": "3×8–12"
+          "sets": "3×8–12",
+          "id": "hack_squat"
         },
         {
           "name": "Сгибание ног сидя",
-          "sets": "3×10–15"
+          "sets": "3×10–15",
+          "id": "seated_leg_curl"
         },
         {
           "name": "Болгарские сплит-приседания",
-          "sets": "2×8–12"
+          "sets": "2×8–12",
+          "id": "bulgarian_split_squat"
         },
         {
           "name": "Подъём на носки сидя",
-          "sets": "3×12–15"
+          "sets": "3×12–15",
+          "id": "seated_calf_raise"
         },
         {
           "name": "Подъём ног в упоре или висе",
-          "sets": "2×10–15"
+          "sets": "2×10–15",
+          "id": "knee_raise"
         }
       ]
     }

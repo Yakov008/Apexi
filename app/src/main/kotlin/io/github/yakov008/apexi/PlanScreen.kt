@@ -14,7 +14,7 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 
 @Composable
-internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, back: () -> Unit) {
+internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, onStart: (String) -> Unit, back: () -> Unit) {
     val context = LocalContext.current
     val plans = remember { context.assets.open("content/plans.json").bufferedReader().use { JSONArray(it.readText()) } }
     val layouts = listOf("2 дня · Всё тело", "3 дня · Всё тело", "3 дня · Сплит", "4 дня · Верх / низ")
@@ -46,6 +46,7 @@ internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: B
             val days = plans.getJSONArray(layout)
             PlanChoice("Тренировка", (0 until days.length()).map { days.getJSONObject(it).getString("title") }, day) { day = it }
             val items = days.getJSONObject(day).getJSONArray("items")
+            val prescription = mutableListOf<Pair<String, String>>()
             var legDay = false
             var upperDay = false
             for (i in 0 until items.length()) {
@@ -59,11 +60,22 @@ internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: B
                     alt.first().isDigit() -> "$name · $alt"
                     else -> alt.replaceFirstChar { it.uppercase() }
                 }
+                val exerciseId = if (alt.isEmpty()) item.getString("id") else item.getString("strengthId")
+                val target = if (alt.isEmpty()) item.getString("sets") else alt.substringAfterLast(' ')
+                prescription.add(exerciseId to target)
                 Text("${i + 1}. $description")
             }
             if (focus == 1 && legDay) Text("Акцент по желанию · Хип-траст — 1 × 8–12")
             if (focus == 2 && upperDay) Text("Акцент по желанию · Махи в стороны — 1 × 12–20")
             TextButton(onClick = { editing = true }) { Text("Изменить программу") }
+            Button(onClick = {
+                val snapshot = JSONArray()
+                for ((id, target) in prescription) snapshot.put(JSONArray().put(id).put(target))
+                if (focus == 1 && legDay) snapshot.put(JSONArray().put("hip_thrust").put("1×8–12 по желанию"))
+                if (focus == 2 && upperDay) snapshot.put(JSONArray().put("lateral_raise").put("1×12–20 по желанию"))
+                onStart(org.json.JSONObject().put("title", days.getJSONObject(day).getString("title"))
+                    .put("items", snapshot).put("minReserve", if (cleared) 2 else 0).toString())
+            }) { Text("Начать тренировку по плану") }
         }
     }
 }

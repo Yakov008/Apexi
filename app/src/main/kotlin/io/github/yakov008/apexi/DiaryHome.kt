@@ -42,20 +42,21 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
         if (workout == null) {
             Button(onClick = { scope.launch { dao.start() } }) { Text("Начать свободную тренировку") }
         } else key(workout.id) {
-            WorkoutEditor(workout.id, catalog, dao)
+            WorkoutEditor(workout.id, catalog, dao, workout.plan)
         }
     }
 }
 
 @Composable
-private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
+private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, snapshot: String?) {
+    val plan = remember(snapshot) { snapshot?.let { org.json.JSONObject(it) } }
     val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
     val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
     val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
     val scope = rememberCoroutineScope()
     var picking by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
-    var selected by rememberSaveable { mutableStateOf("") }
+    var selected by rememberSaveable { mutableStateOf(plan?.getJSONArray("items")?.optJSONArray(0)?.getString(0).orEmpty()) }
     var weight by rememberSaveable(selected) { mutableStateOf("0") }
     var reps by rememberSaveable(selected) { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
@@ -88,6 +89,18 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao) {
         return
     }
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (plan != null) item {
+            Text(plan.getString("title"), style = MaterialTheme.typography.titleLarge)
+            if (plan.optInt("minReserve") > 0) Text("Оставляйте минимум 2 повтора в запасе.")
+            val planned = plan.getJSONArray("items")
+            for (i in 0 until planned.length()) {
+                val row = planned.getJSONArray(i)
+                val exerciseId = row.getString(0)
+                TextButton(onClick = { selected = exerciseId }) {
+                    Text("${catalog.find(exerciseId)?.name ?: exerciseId} · ${row.getString(1)}")
+                }
+            }
+        }
         restStarted?.let { start ->
             item(key = "rest") {
                 val seconds by produceState(0L, start) {
