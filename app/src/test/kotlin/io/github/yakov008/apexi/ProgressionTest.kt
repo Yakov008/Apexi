@@ -24,3 +24,13 @@ class ProgressionTest {
     @Test fun reduce() = assertTrue(hint(7, 0).contains("9 кг"))
     @Test fun missingReserve() = assertTrue(hint(12, null).contains("укажи запас"))
 }
+
+class ReadinessTest {
+    @Test fun thresholds() {
+        org.junit.Assert.assertEquals(0, dayLevel(0, 1, 0))
+        org.junit.Assert.assertEquals(1, dayLevel(1, 1, 0))
+        org.junit.Assert.assertEquals(1, dayLevel(0, 0, 1))
+        org.junit.Assert.assertEquals(2, dayLevel(1, 2, 0))
+        org.junit.Assert.assertEquals(3, dayLevel(0, 0, 2))
+    }
+}

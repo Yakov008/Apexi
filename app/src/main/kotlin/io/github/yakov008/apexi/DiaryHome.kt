@@ -95,6 +95,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
     LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
         if (plan != null) item {
             Text(plan.getString("title"), style = MaterialTheme.typography.titleLarge)
+            if (plan.has("dayLevel")) Text(listOf("Зелёный день", "Жёлтый день", "Красный день")[plan.getInt("dayLevel")])
             if (plan.optInt("minReserve") > 0) Text("Оставляйте минимум 2 повтора в запасе.")
             val planned = plan.getJSONArray("items")
             val progress = countPlanSets(planned, entries.filterNot { it.warmup }, measured.filterNot { it.warmup })
@@ -110,6 +111,8 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             for (i in 0 until planned.length()) {
                 val row = planned.getJSONArray(i)
                 val exerciseId = row.getString(0)
+                val extra = plan.optInt("reserve$i")
+                if (extra > 0) Text("Запас +$extra к обычному. Сегодня без плановой прибавки веса.")
                 TextButton(onClick = { selected = exerciseId }) {
                     val count = progress[i]
                     val mark = if (count.done == count.target) "✓ " else ""
@@ -199,7 +202,10 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             val rows = plan.getJSONArray("items")
             val target = (0 until rows.length()).map { rows.getJSONArray(it) }
                 .firstOrNull { it.getString(0) == selected }?.getString(1)
-            if (target != null && Equipment.ASSISTED_MACHINE !in exercise.equipment) {
+            val adjusted = (0 until rows.length()).any {
+                rows.getJSONArray(it).getString(0) == selected && plan.optInt("reserve$it") > 0
+            }
+            if (!adjusted && target != null && Equipment.ASSISTED_MACHINE !in exercise.equipment) {
                 progressionHint(history, target, exercise.loadType)?.let { Text(it) }
             }
         }

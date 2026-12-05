@@ -27,7 +27,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ApexiTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    ScreeningGate(getSharedPreferences("screening", MODE_PRIVATE), Modifier.padding(innerPadding)) { modifier ->
+                    ScreeningGate(catalog, getSharedPreferences("screening", MODE_PRIVATE), Modifier.padding(innerPadding)) { modifier ->
                         DiaryHome(catalog, io.github.yakov008.apexi.data.workout.WorkoutDatabase.get(this).workouts(), modifier)
                     }
                 }

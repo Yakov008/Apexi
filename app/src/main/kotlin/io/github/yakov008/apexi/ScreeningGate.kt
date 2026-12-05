@@ -33,7 +33,7 @@ private val questions = listOf(
 )
 
 @Composable
-internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: @Composable (Modifier) -> Unit) {
+internal fun ScreeningGate(catalog: io.github.yakov008.apexi.domain.exercise.ExerciseCatalog, prefs: SharedPreferences, modifier: Modifier, diary: @Composable (Modifier) -> Unit) {
     var result by remember { mutableStateOf(prefs.getString("result", null)?.let(ScreeningResult::valueOf)) }
     var diaryOpen by rememberSaveable { mutableStateOf(false) }
     var planOpen by rememberSaveable { mutableStateOf(false) }
@@ -45,7 +45,7 @@ internal fun ScreeningGate(prefs: SharedPreferences, modifier: Modifier, diary: 
         val dao = io.github.yakov008.apexi.data.workout.WorkoutDatabase.get(androidx.compose.ui.platform.LocalContext.current).workouts()
         val scope = rememberCoroutineScope()
         var conflict by remember { mutableStateOf(false) }
-        PlanScreen(prefs, modifier, cleared, onStart = { snapshot ->
+        PlanScreen(catalog, prefs, modifier, cleared, onStart = { snapshot ->
             scope.launch {
                 if (dao.startPlan(snapshot)) { planOpen = false; diaryOpen = true }
                 else conflict = true

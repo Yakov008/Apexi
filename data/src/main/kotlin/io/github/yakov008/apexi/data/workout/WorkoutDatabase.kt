@@ -54,6 +54,7 @@ abstract class WorkoutDao {
         WHERE s.exerciseId = :exercise AND s.warmup = 0 AND w.id = (
             SELECT past.id FROM Workout past JOIN SetEntry p ON past.id = p.workoutId
             WHERE past.endedAt IS NOT NULL AND p.exerciseId = :exercise AND p.warmup = 0
+            AND (past.plan IS NULL OR instr(past.plan, '"dayLevel":2') = 0)
             ORDER BY past.endedAt DESC, past.id DESC LIMIT 1)
         ORDER BY s.id""")
     abstract fun previousWork(exercise: String): Flow<List<PreviousWork>>

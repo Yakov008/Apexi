@@ -14,8 +14,16 @@ import androidx.compose.ui.unit.dp
 import org.json.JSONArray
 
 @Composable
-internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, onStart: (String) -> Unit, back: () -> Unit) {
+internal fun PlanScreen(catalog: io.github.yakov008.apexi.domain.exercise.ExerciseCatalog, prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, onStart: (String) -> Unit, back: () -> Unit) {
     val context = LocalContext.current
+    var pending by rememberSaveable { mutableStateOf<String?>(null) }
+    pending?.let { snapshot ->
+        Readiness(catalog, snapshot, modifier, { pending = null }) {
+            pending = null
+            onStart(it)
+        }
+        return
+    }
     val replacements = context.getSharedPreferences("plan_replacements", 0)
     val plans = remember { context.assets.open("content/plans.json").bufferedReader().use { JSONArray(it.readText()) } }
     val layouts = listOf("2 дня · Всё тело", "3 дня · Всё тело", "3 дня · Сплит", "4 дня · Верх / низ")
@@ -84,8 +92,8 @@ internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: B
                     row.put(original)
                     row.put(0, replacements.getString("$template/$index/$original", original))
                 }
-                onStart(org.json.JSONObject().put("template", template).put("title", days.getJSONObject(day).getString("title"))
-                    .put("items", snapshot).put("minReserve", if (cleared) 2 else 0).toString())
+                pending = org.json.JSONObject().put("template", template).put("title", days.getJSONObject(day).getString("title"))
+                    .put("items", snapshot).put("minReserve", if (cleared) 2 else 0).toString()
             }) { Text("Начать тренировку по плану") }
         }
     }
