@@ -96,11 +96,23 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             Text(plan.getString("title"), style = MaterialTheme.typography.titleLarge)
             if (plan.optInt("minReserve") > 0) Text("Оставляйте минимум 2 повтора в запасе.")
             val planned = plan.getJSONArray("items")
+            val progress = countPlanSets(planned, entries, measured)
+            val required = progress.filterNot { it.optional }
+            val total = required.sumOf { it.target }
+            val done = required.sumOf { it.done }
+            if (total > 0) {
+                Text("Основные подходы · $done из $total · ${100 * done / total}%")
+                LinearProgressIndicator(progress = { done.toFloat() / total }, modifier = Modifier.fillMaxWidth())
+                Text(if (done == total) "Все основные подходы записаны" else "Осталось подходов · ${total - done}")
+                Text("Записывай только рабочие подходы.", style = MaterialTheme.typography.bodySmall)
+            }
             for (i in 0 until planned.length()) {
                 val row = planned.getJSONArray(i)
                 val exerciseId = row.getString(0)
                 TextButton(onClick = { selected = exerciseId }) {
-                    Text("${catalog.find(exerciseId)?.name ?: exerciseId} · ${row.getString(1)}")
+                    val count = progress[i]
+                    val mark = if (count.done == count.target) "✓ " else ""
+                    Text("$mark${catalog.find(exerciseId)?.name ?: exerciseId} · ${row.getString(1)} · ${count.done}/${count.target}")
                 }
                 val original = row.optString(2, exerciseId)
                 val options = (listOf(original) + catalog.find(original)?.substitutes.orEmpty())
@@ -113,7 +125,12 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                     fun replace(permanent: Boolean) {
                         val choice = catalog.find(candidate) ?: return
                         val updated = org.json.JSONObject(plan.toString())
-                        updated.getJSONArray("items").getJSONArray(i).put(0, choice.id).put(2, original)
+                        val changed = updated.getJSONArray("items").getJSONArray(i)
+                        val previous = changed.optJSONArray(3) ?: org.json.JSONArray()
+                        if (choice.id != exerciseId && exerciseId !in (0 until previous.length()).map { previous.getString(it) }) {
+                            previous.put(exerciseId)
+                        }
+                        changed.put(0, choice.id).put(2, original).put(3, previous)
                         scope.launch {
                             if (dao.changePlan(id, requireNotNull(snapshot), updated.toString()) == 1) {
                                 if (permanent) {
