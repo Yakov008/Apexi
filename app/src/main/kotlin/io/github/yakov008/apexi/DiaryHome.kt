@@ -194,6 +194,15 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             OutlinedButton(onClick = { query = ""; picking = true }) { Text("Выбрать упражнение") }
         }
         val exercise = catalog.find(selected)
+        if (exercise != null && plan != null && !warmup) item(key = "advice_$selected") {
+            val history by remember(selected) { dao.previousWork(selected) }.collectAsState(initial = emptyList())
+            val rows = plan.getJSONArray("items")
+            val target = (0 until rows.length()).map { rows.getJSONArray(it) }
+                .firstOrNull { it.getString(0) == selected }?.getString(1)
+            if (target != null && Equipment.ASSISTED_MACHINE !in exercise.equipment) {
+                progressionHint(history, target, exercise.loadType)?.let { Text(it) }
+            }
+        }
         val repeatId = exercise?.id ?: entries.lastOrNull()?.exerciseId
         if (repeatId != null) item(key = "repeat_$repeatId") {
             val previous by remember(dao, repeatId) { dao.latest(repeatId) }.collectAsState(initial = null)

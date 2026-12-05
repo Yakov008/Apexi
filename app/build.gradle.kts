@@ -32,6 +32,7 @@ android {
 }
 
 dependencies {
+    testImplementation(libs.junit)
     implementation(project(":domain"))
     implementation(project(":data"))
 

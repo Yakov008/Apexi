@@ -1,0 +1,26 @@
+package io.github.yakov008.apexi
+
+import io.github.yakov008.apexi.data.workout.PreviousWork
+import io.github.yakov008.apexi.data.workout.SetEntry
+import io.github.yakov008.apexi.domain.exercise.LoadType
+import org.junit.Assert.assertTrue
+import org.junit.Test
+
+class ProgressionTest {
+    private fun hint(reps: Int, reserve: Int?): String {
+        val now = System.currentTimeMillis()
+        val history = List(3) { index ->
+            val entry = SetEntry(workoutId = 1, exerciseId = "db_bench", kg = 10.0,
+                reps = reps, rir = if (index == 2) reserve else null)
+            PreviousWork(entry, now, now)
+        }
+        return requireNotNull(progressionHint(history, "3×8–12", LoadType.DUMBBELLS))
+    }
+
+    @Test fun nextDumbbell() = assertTrue(hint(12, 3).contains("12 кг"))
+    @Test fun calibration() = assertTrue(hint(12, 5).contains("14 кг"))
+    @Test fun addReps() = assertTrue(hint(10, 3).contains("добавить по повтору"))
+    @Test fun hold() = assertTrue(hint(12, 1).contains("10 кг"))
+    @Test fun reduce() = assertTrue(hint(7, 0).contains("9 кг"))
+    @Test fun missingReserve() = assertTrue(hint(12, null).contains("укажи запас"))
+}

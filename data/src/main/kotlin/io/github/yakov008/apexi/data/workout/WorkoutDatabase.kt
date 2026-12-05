@@ -46,6 +46,18 @@ abstract class WorkoutDao {
     @Query("SELECT * FROM SetEntry WHERE exerciseId = :exerciseId AND warmup = 0 ORDER BY id DESC LIMIT 1")
     abstract fun latest(exerciseId: String): Flow<SetEntry?>
 
+    @Query("""SELECT s.*, w.startedAt AS previousStart,
+        (SELECT MIN(firstWorkout.startedAt) FROM Workout firstWorkout
+         JOIN SetEntry firstSet ON firstSet.workoutId = firstWorkout.id
+         WHERE firstSet.warmup = 0) AS trainingStart
+        FROM SetEntry s JOIN Workout w ON w.id = s.workoutId
+        WHERE s.exerciseId = :exercise AND s.warmup = 0 AND w.id = (
+            SELECT past.id FROM Workout past JOIN SetEntry p ON past.id = p.workoutId
+            WHERE past.endedAt IS NOT NULL AND p.exerciseId = :exercise AND p.warmup = 0
+            ORDER BY past.endedAt DESC, past.id DESC LIMIT 1)
+        ORDER BY s.id""")
+    abstract fun previousWork(exercise: String): Flow<List<PreviousWork>>
+
     @Query("SELECT * FROM Workout WHERE endedAt IS NULL ORDER BY id DESC LIMIT 1")
     abstract fun active(): Flow<Workout?>
 
@@ -110,6 +122,8 @@ data class MeasuredSet(@PrimaryKey(autoGenerate = true) val id: Long = 0, val wo
         else -> false
     }
 }
+
+data class PreviousWork(@Embedded val entry: SetEntry, val previousStart: Long, val trainingStart: Long)
 
 @Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 6, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {
