@@ -16,6 +16,7 @@ import org.json.JSONArray
 @Composable
 internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: Boolean, onStart: (String) -> Unit, back: () -> Unit) {
     val context = LocalContext.current
+    val replacements = context.getSharedPreferences("plan_replacements", 0)
     val plans = remember { context.assets.open("content/plans.json").bufferedReader().use { JSONArray(it.readText()) } }
     val layouts = listOf("2 дня · Всё тело", "3 дня · Всё тело", "3 дня · Сплит", "4 дня · Верх / низ")
     val goals = listOf("Мышечная масса", "Общая сила")
@@ -64,6 +65,9 @@ internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: B
                 val target = if (alt.isEmpty()) item.getString("sets") else alt.substringAfterLast(' ')
                 prescription.add(exerciseId to target)
                 Text("${i + 1}. $description")
+                replacements.getString("$layout/$goal/$day/$i/$exerciseId/name", null)?.let {
+                    Text("Выбранная замена · $it")
+                }
             }
             if (focus == 1 && legDay) Text("Акцент по желанию · Хип-траст — 1 × 8–12")
             if (focus == 2 && upperDay) Text("Акцент по желанию · Махи в стороны — 1 × 12–20")
@@ -73,7 +77,14 @@ internal fun PlanScreen(prefs: SharedPreferences, modifier: Modifier, cleared: B
                 for ((id, target) in prescription) snapshot.put(JSONArray().put(id).put(target))
                 if (focus == 1 && legDay) snapshot.put(JSONArray().put("hip_thrust").put("1×8–12 по желанию"))
                 if (focus == 2 && upperDay) snapshot.put(JSONArray().put("lateral_raise").put("1×12–20 по желанию"))
-                onStart(org.json.JSONObject().put("title", days.getJSONObject(day).getString("title"))
+                val template = "$layout/$goal/$day"
+                for (index in 0 until snapshot.length()) {
+                    val row = snapshot.getJSONArray(index)
+                    val original = row.getString(0)
+                    row.put(original)
+                    row.put(0, replacements.getString("$template/$index/$original", original))
+                }
+                onStart(org.json.JSONObject().put("template", template).put("title", days.getJSONObject(day).getString("title"))
                     .put("items", snapshot).put("minReserve", if (cleared) 2 else 0).toString())
             }) { Text("Начать тренировку по плану") }
         }

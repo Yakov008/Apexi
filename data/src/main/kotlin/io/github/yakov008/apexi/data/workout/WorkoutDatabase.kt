@@ -70,6 +70,9 @@ abstract class WorkoutDao {
         if (activeId() == null) insert(Workout(startedAt = System.currentTimeMillis()))
     }
 
+    @Query("UPDATE Workout SET plan = :next WHERE id = :id AND endedAt IS NULL AND plan = :previous")
+    abstract suspend fun changePlan(id: Long, previous: String, next: String): Int
+
     @Transaction open suspend fun startPlan(snapshot: String): Boolean {
         if (activeId() != null) return false
         insert(Workout(startedAt = System.currentTimeMillis(), plan = snapshot))

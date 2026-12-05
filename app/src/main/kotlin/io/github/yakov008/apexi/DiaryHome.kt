@@ -50,6 +50,9 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
 @Composable
 private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, snapshot: String?) {
     val plan = remember(snapshot) { snapshot?.let { org.json.JSONObject(it) } }
+    val replacements = androidx.compose.ui.platform.LocalContext.current.getSharedPreferences("plan_replacements", 0)
+    var replacing by remember { mutableIntStateOf(-1) }
+    var candidate by remember { mutableStateOf("") }
     val entries by remember(id) { dao.entries(id) }.collectAsState(initial = emptyList())
     val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
     val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
@@ -98,6 +101,60 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 val exerciseId = row.getString(0)
                 TextButton(onClick = { selected = exerciseId }) {
                     Text("${catalog.find(exerciseId)?.name ?: exerciseId} · ${row.getString(1)}")
+                }
+                val original = row.optString(2, exerciseId)
+                val options = (listOf(original) + catalog.find(original)?.substitutes.orEmpty())
+                    .distinct().mapNotNull { catalog.find(it) }
+                if (options.size > 1) {
+                    TextButton(onClick = { replacing = i; candidate = "" }) { Text("Заменить упражнение") }
+                }
+                if (replacing == i) {
+                    val template = plan.optString("template")
+                    fun replace(permanent: Boolean) {
+                        val choice = catalog.find(candidate) ?: return
+                        val updated = org.json.JSONObject(plan.toString())
+                        updated.getJSONArray("items").getJSONArray(i).put(0, choice.id).put(2, original)
+                        scope.launch {
+                            if (dao.changePlan(id, requireNotNull(snapshot), updated.toString()) == 1) {
+                                if (permanent) {
+                                    val key = "$template/$i/$original"
+                                    val edit = replacements.edit()
+                                    if (choice.id == original) edit.remove(key).remove("$key/name")
+                                    else edit.putString(key, choice.id).putString("$key/name", choice.name)
+                                    edit.apply()
+                                }
+                                selected = choice.id
+                                replacing = -1
+                            } else error = true
+                        }
+                    }
+                    AlertDialog(
+                        onDismissRequest = { replacing = -1 },
+                        title = { Text("Замена для этого дня") },
+                        text = {
+                            LazyColumn {
+                                items(options) { option ->
+                                    TextButton(onClick = { candidate = option.id }) {
+                                        Text((if (candidate == option.id) "✓ " else "") + option.name +
+                                            if (option.id == original) " (исходное)" else "")
+                                    }
+                                }
+                                item {
+                                    Text("План подходов сохраняется. Подбери вес заново.")
+                                    if (template.isEmpty()) Text("Для ранее начатой тренировки доступна только разовая замена.")
+                                }
+                            }
+                        },
+                        confirmButton = {
+                            if (template.isNotEmpty()) TextButton(enabled = candidate.isNotEmpty(), onClick = { replace(true) }) {
+                                Text("Сейчас и в дальнейшем")
+                            }
+                        },
+                        dismissButton = {
+                            TextButton(enabled = candidate.isNotEmpty(), onClick = { replace(false) }) { Text("Только сейчас") }
+                            TextButton(onClick = { replacing = -1 }) { Text("Отмена") }
+                        }
+                    )
                 }
             }
         }
