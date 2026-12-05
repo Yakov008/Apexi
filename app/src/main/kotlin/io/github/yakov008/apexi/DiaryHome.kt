@@ -60,6 +60,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
     var picking by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     var selected by rememberSaveable { mutableStateOf(plan?.getJSONArray("items")?.optJSONArray(0)?.getString(0).orEmpty()) }
+    var warmup by rememberSaveable(selected) { mutableStateOf(false) }
     var weight by rememberSaveable(selected) { mutableStateOf("0") }
     var reps by rememberSaveable(selected) { mutableStateOf("") }
     var saving by remember { mutableStateOf(false) }
@@ -96,7 +97,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             Text(plan.getString("title"), style = MaterialTheme.typography.titleLarge)
             if (plan.optInt("minReserve") > 0) Text("Оставляйте минимум 2 повтора в запасе.")
             val planned = plan.getJSONArray("items")
-            val progress = countPlanSets(planned, entries, measured)
+            val progress = countPlanSets(planned, entries.filterNot { it.warmup }, measured.filterNot { it.warmup })
             val required = progress.filterNot { it.optional }
             val total = required.sumOf { it.target }
             val done = required.sumOf { it.done }
@@ -104,7 +105,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 Text("Основные подходы · $done из $total · ${100 * done / total}%")
                 LinearProgressIndicator(progress = { done.toFloat() / total }, modifier = Modifier.fillMaxWidth())
                 Text(if (done == total) "Все основные подходы записаны" else "Осталось подходов · ${total - done}")
-                Text("Записывай только рабочие подходы.", style = MaterialTheme.typography.bodySmall)
+                Text("В прогресс входят только рабочие подходы.", style = MaterialTheme.typography.bodySmall)
             }
             for (i in 0 until planned.length()) {
                 val row = planned.getJSONArray(i)
@@ -199,7 +200,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             previous?.let { last ->
                 OutlinedButton(enabled = !saving, onClick = {
                     save(last.copy(id = 0, workoutId = id))
-                }) { Text("Повторить: ${catalog.find(repeatId)?.name} · ${last.kg} кг × ${last.reps}") }
+                }) { Text("Повторить рабочий: ${catalog.find(repeatId)?.name} · ${last.kg} кг × ${last.reps}") }
             }
         }
         if (exercise?.loadType == LoadType.CARDIO) item(key = exercise.id) {
@@ -219,12 +220,13 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 }
             }
         } else if (exercise != null && exercise.id in setOf("plank","dead_hang","side_plank","farmer_walk")) item(key = exercise.id) {
+            WarmupChoice(warmup) { warmup = it }
             MeasuredForm(id, exercise, saving) { entry ->
                 if (!saving) {
                     saving = true
                     scope.launch {
                         try {
-                            dao.recordMeasured(entry)
+                            dao.recordMeasured(entry.copy(warmup = warmup))
                             error = false
                             restStarted = android.os.SystemClock.elapsedRealtime()
                         } catch (e: android.database.SQLException) {
@@ -241,6 +243,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 exercise.loadType == LoadType.BODYWEIGHT -> "Дополнительный вес, кг"
                 else -> "Рабочий вес, кг"
             }
+            WarmupChoice(warmup) { warmup = it }
             OutlinedTextField(weight, { weight = it }, label = { Text(label) }, singleLine = true,
                 keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal))
             val currentWeight = weight.replace(',', '.').toBigDecimalOrNull()
@@ -267,17 +270,18 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
             Button(enabled = !saving && kg != null && kg.isFinite() && kg >= 0 && count != null && count > 0,
                 onClick = {
                     if (!saving && kg != null && count != null) {
-                        save(SetEntry(workoutId = id, exerciseId = exercise.id, kg = kg, reps = count))
+                        save(SetEntry(workoutId = id, exerciseId = exercise.id, kg = kg, reps = count, warmup = warmup))
                     }
                 }) { Text("Записать подход") }
         }
         if (error) item { Text("Не удалось сохранить запись. Попробуйте ещё раз.") }
         items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
-        items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
-        item { Text("Записано подходов: ${entries.size + measured.size}") }
-        val lastByExercise = entries.associateBy { it.exerciseId }
+        items(measured, key = { "measured_${it.id}" }) { if (it.warmup) Text("Разминка")
+                    MeasuredRow(it, catalog) }
+        item { Text("Записано подходов: ${entries.size + measured.size}, из них разминочных — ${entries.count { it.warmup } + measured.count { it.warmup }}") }
+        val lastByExercise = entries.filterNot { it.warmup }.associateBy { it.exerciseId }
         items(entries, key = { it.id }) { entry ->
-            Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+            Text("${if (entry.warmup) "Разминка · " else ""}${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
             if (lastByExercise[entry.exerciseId]?.id == entry.id) {
                 var expanded by remember { mutableStateOf(false) }
                 TextButton(onClick = { expanded = true }) {
@@ -334,15 +338,24 @@ private fun HistoryScreen(dao: WorkoutDao, catalog: ExerciseCatalog, modifier: M
             val cardio by remember(id) { dao.cardio(id) }.collectAsState(initial = emptyList())
             workouts.find { it.id == id }?.let { Text(date.format(java.util.Date(it.startedAt))) }
             val measured by remember(id) { dao.measuredSets(id) }.collectAsState(initial = emptyList())
-            Text("Подходов: ${entries.size + measured.size}")
+            Text("Подходов: ${entries.size + measured.size}, из них разминочных — ${entries.count { it.warmup } + measured.count { it.warmup }}")
             LazyColumn(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 items(cardio, key = { "cardio_${it.id}" }) { CardioRow(it, catalog) }
-                items(measured, key = { "measured_${it.id}" }) { MeasuredRow(it, catalog) }
+                items(measured, key = { "measured_${it.id}" }) { if (it.warmup) Text("Разминка")
+                    MeasuredRow(it, catalog) }
                 items(entries, key = { it.id }) { entry ->
-                    Text("${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
+                    Text("${if (entry.warmup) "Разминка · " else ""}${catalog.find(entry.exerciseId)?.name ?: entry.exerciseId} · ${entry.kg} кг × ${entry.reps}")
                     entry.rir?.let { Text("Запас: $it повт.") }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun WarmupChoice(warmup: Boolean, choose: (Boolean) -> Unit) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FilterChip(selected = !warmup, onClick = { choose(false) }, label = { Text("Рабочий") })
+        FilterChip(selected = warmup, onClick = { choose(true) }, label = { Text("Разминочный") })
     }
 }

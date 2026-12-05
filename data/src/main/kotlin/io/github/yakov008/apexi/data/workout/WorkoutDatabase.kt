@@ -10,7 +10,7 @@ data class Workout(@PrimaryKey(autoGenerate = true) val id: Long = 0, val starte
 @Entity(foreignKeys = [ForeignKey(entity = Workout::class, parentColumns = ["id"], childColumns = ["workoutId"])],
     indices = [Index("workoutId")])
 data class SetEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val workoutId: Long,
-    val exerciseId: String, val kg: Double, val reps: Int, val rir: Int? = null)
+    val exerciseId: String, val kg: Double, val reps: Int, val rir: Int? = null, @ColumnInfo(defaultValue = "0") val warmup: Boolean = false)
 
 @Dao
 abstract class WorkoutDao {
@@ -43,7 +43,7 @@ abstract class WorkoutDao {
     @Query("SELECT * FROM Workout WHERE endedAt IS NOT NULL ORDER BY endedAt DESC, id DESC")
     abstract fun history(): Flow<List<Workout>>
 
-    @Query("SELECT * FROM SetEntry WHERE exerciseId = :exerciseId ORDER BY id DESC LIMIT 1")
+    @Query("SELECT * FROM SetEntry WHERE exerciseId = :exerciseId AND warmup = 0 ORDER BY id DESC LIMIT 1")
     abstract fun latest(exerciseId: String): Flow<SetEntry?>
 
     @Query("SELECT * FROM Workout WHERE endedAt IS NULL ORDER BY id DESC LIMIT 1")
@@ -63,7 +63,7 @@ abstract class WorkoutDao {
 
     @Query("""UPDATE SetEntry SET rir = :reserve WHERE id = :entry AND id = (
         SELECT MAX(s.id) FROM SetEntry s JOIN Workout w ON w.id = s.workoutId
-        WHERE w.endedAt IS NULL AND s.workoutId = :workout AND s.exerciseId = :exercise)""")
+        WHERE w.endedAt IS NULL AND s.workoutId = :workout AND s.exerciseId = :exercise AND s.warmup = 0)""")
     abstract suspend fun setLastReserve(entry: Long, workout: Long, exercise: String, reserve: Int?)
 
     @Transaction open suspend fun start() {
@@ -82,7 +82,7 @@ abstract class WorkoutDao {
     @Transaction open suspend fun record(entry: SetEntry) {
         require(entry.reps > 0 && entry.kg.isFinite() && entry.kg >= 0)
         check(activeId() == entry.workoutId)
-        clearReserve(entry.workoutId, entry.exerciseId)
+        if (!entry.warmup) clearReserve(entry.workoutId, entry.exerciseId)
         insert(entry.copy(rir = null))
     }
 
@@ -99,7 +99,7 @@ data class CardioEntry(@PrimaryKey(autoGenerate = true) val id: Long = 0, val wo
     indices = [Index("workoutId")])
 data class MeasuredSet(@PrimaryKey(autoGenerate = true) val id: Long = 0, val workoutId: Long,
     val exerciseId: String, val seconds: Int? = null, val side: String? = null,
-    val kgPerHand: Double? = null, val metres: Double? = null) {
+    val kgPerHand: Double? = null, val metres: Double? = null, @ColumnInfo(defaultValue = "0") val warmup: Boolean = false) {
     fun valid(): Boolean = when (exerciseId) {
         "farmer_walk" -> seconds == null && side == null &&
             kgPerHand != null && kgPerHand.isFinite() && kgPerHand > 0 &&
@@ -111,7 +111,7 @@ data class MeasuredSet(@PrimaryKey(autoGenerate = true) val id: Long = 0, val wo
     }
 }
 
-@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 5, exportSchema = false)
+@Database(entities = [Workout::class, SetEntry::class, CardioEntry::class, MeasuredSet::class], version = 6, exportSchema = false)
 abstract class WorkoutDatabase : RoomDatabase() {
     abstract fun workouts(): WorkoutDao
 
@@ -142,6 +142,11 @@ abstract class WorkoutDatabase : RoomDatabase() {
                 }, object : androidx.room.migration.Migration(4, 5) {
                     override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
                         db.execSQL("ALTER TABLE Workout ADD COLUMN plan TEXT")
+                    }
+                }, object : androidx.room.migration.Migration(5, 6) {
+                    override fun migrate(db: androidx.sqlite.db.SupportSQLiteDatabase) {
+                        db.execSQL("ALTER TABLE SetEntry ADD COLUMN warmup INTEGER NOT NULL DEFAULT 0")
+                        db.execSQL("ALTER TABLE MeasuredSet ADD COLUMN warmup INTEGER NOT NULL DEFAULT 0")
                     }
                 }).build().also { instance = it }
         }
