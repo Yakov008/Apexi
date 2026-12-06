@@ -42,6 +42,25 @@ internal fun DiaryHome(catalog: ExerciseCatalog, dao: WorkoutDao, modifier: Modi
         if (workout == null) {
             Button(onClick = { scope.launch { dao.start() } }) { Text("Начать свободную тренировку") }
         } else key(workout.id) {
+            var help by rememberSaveable { mutableStateOf(false) }
+            val context = androidx.compose.ui.platform.LocalContext.current
+            TextButton(onClick = { help = true }) { Text("Мне плохо", color = MaterialTheme.colorScheme.error) }
+            if (help) AlertDialog(
+                onDismissRequest = { help = false },
+                title = { Text("Останови тренировку") },
+                text = { Text("Попроси кого-нибудь остаться рядом. При боли или давлении в груди, обмороке, выраженной одышке или резком ухудшении сразу звони 112 или 103. При головокружении или сильном сердцебиении прекрати нагрузку. Если симптомы сохраняются, вызови скорую.") },
+                confirmButton = {
+                    Button(onClick = {
+                        val dial = android.content.Intent(android.content.Intent.ACTION_DIAL, android.net.Uri.parse("tel:112"))
+                        try {
+                            context.startActivity(dial)
+                        } catch (_: android.content.ActivityNotFoundException) {
+                            android.widget.Toast.makeText(context, "Позвони 112 с другого телефона", android.widget.Toast.LENGTH_LONG).show()
+                        }
+                    }) { Text("Открыть набор 112") }
+                },
+                dismissButton = { TextButton(onClick = { help = false }) { Text("Закрыть") } }
+            )
             WorkoutEditor(workout.id, catalog, dao, workout.plan)
         }
     }
@@ -121,6 +140,7 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 val original = row.optString(2, exerciseId)
                 val options = (listOf(original) + catalog.find(original)?.substitutes.orEmpty())
                     .distinct().mapNotNull { catalog.find(it) }
+                    .filter { option -> option.joints.none { it.name == plan.optString("excludedJoint") } }
                 if (options.size > 1) {
                     TextButton(onClick = { replacing = i; candidate = "" }) { Text("Заменить упражнение") }
                 }

@@ -38,6 +38,8 @@ internal fun Readiness(catalog: io.github.yakov008.apexi.domain.exercise.Exercis
     var answers by rememberSaveable { mutableStateOf(IntArray(4) { -1 }) }
     var affected by rememberSaveable { mutableStateOf(BooleanArray(rows.length())) }
     var jointHelp by rememberSaveable { mutableStateOf(false) }
+    var joint by rememberSaveable { mutableStateOf("") }
+    var choices by rememberSaveable { mutableStateOf(Array(rows.length()) { "" }) }
     fun launchDay(level: Int, adjust: Boolean) {
         val copy = JSONObject(snapshot).put("dayLevel", level)
         val items = copy.getJSONArray("items")
@@ -54,6 +56,21 @@ internal fun Readiness(catalog: io.github.yakov008.apexi.domain.exercise.Exercis
                 row.put(1, (count - reduction).coerceAtLeast(minimum).toString() + "×" + target.substringAfter('×'))
             }
         }
+        if (joint.isNotEmpty()) {
+            for (i in items.length() - 1 downTo 0) {
+                val row = items.getJSONArray(i)
+                val exercise = catalog.find(row.getString(0)) ?: continue
+                if (exercise.joints.none { it.name == joint }) continue
+                if (choices[i].isEmpty()) {
+                    items.remove(i)
+                    for (next in i until items.length()) {
+                        copy.put("reserve$next", copy.optInt("reserve${next + 1}"))
+                    }
+                } else row.put(0, choices[i])
+            }
+            copy.remove("template")
+            copy.put("excludedJoint", joint)
+        }
         start(copy.toString())
     }
     Column(modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(16.dp),
@@ -61,7 +78,9 @@ internal fun Readiness(catalog: io.github.yakov008.apexi.domain.exercise.Exercis
         TextButton(onClick = back) { Text("К программе") }
         Text("Как самочувствие?", style = MaterialTheme.typography.headlineMedium)
         if (!detailed) {
-            Button(onClick = { launchDay(0, false) }, modifier = Modifier.fillMaxWidth()) { Text("Всё хорошо — начать") }
+            Button(onClick = { launchDay(0, false) }, modifier = Modifier.fillMaxWidth()) {
+                Text(if (joint.isEmpty()) "Всё хорошо — начать" else "Начать с учётом пропусков и замен")
+            }
             OutlinedButton(onClick = { detailed = true }) { Text("Отметить самочувствие") }
         } else {
             questions.forEachIndexed { index, (title, choices) ->
@@ -94,6 +113,35 @@ internal fun Readiness(catalog: io.github.yakov008.apexi.domain.exercise.Exercis
             }
         }
         TextButton(onClick = { jointHelp = !jointHelp }) { Text("Болит сустав или есть травма") }
+        if (jointHelp) {
+            val labels = mapOf("" to "Снять выбор", "SHOULDER" to "Плечо", "ELBOW" to "Локоть",
+                "WRIST" to "Запястье", "LOWER_BACK" to "Поясница", "HIP" to "Тазобедренный сустав",
+                "KNEE" to "Колено", "ANKLE" to "Голеностоп")
+            labels.forEach { (key, label) ->
+                FilterChip(selected = joint == key, onClick = {
+                    joint = key
+                    choices = Array(rows.length()) { "" }
+                }, label = { Text(label) })
+            }
+        }
+        if (joint.isNotEmpty()) {
+            Text("По умолчанию отмеченные упражнения будут пропущены сегодня. Замены подобраны по каталогу. Они тоже могут нагружать болезненную область.")
+            for (i in choices.indices) {
+                val exercise = catalog.find(rows.getJSONArray(i).getString(0)) ?: continue
+                if (exercise.joints.none { it.name == joint }) continue
+                Text(exercise.name)
+                FilterChip(selected = choices[i].isEmpty(), onClick = {
+                    choices = choices.copyOf().also { it[i] = "" }
+                }, label = { Text("Пропустить") })
+                for (id in exercise.substitutes) {
+                    val alternative = catalog.find(id) ?: continue
+                    if (alternative.joints.any { it.name == joint }) continue
+                    FilterChip(selected = choices[i] == id, onClick = {
+                        choices = choices.copyOf().also { it[i] = id }
+                    }, label = { Text(alternative.name) })
+                }
+            }
+        }
         if (jointHelp) Text("Пропусти болезненные движения. При острой боли, отёке, нестабильности или ограничении движения обратись к врачу.")
     }
 }
