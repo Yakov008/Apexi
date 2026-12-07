@@ -26,6 +26,11 @@ class ProgressionTest {
 }
 
 class ReadinessTest {
+    @Test fun deloadRequiresRepeatedRedDaysAndStrictMajority() {
+        org.junit.Assert.assertFalse(suggestDeload(listOf(2)))
+        org.junit.Assert.assertFalse(suggestDeload(listOf(2, 0)))
+        org.junit.Assert.assertTrue(suggestDeload(listOf(2, 1, 2)))
+    }
     @Test fun thresholds() {
         org.junit.Assert.assertEquals(0, dayLevel(0, 1, 0))
         org.junit.Assert.assertEquals(1, dayLevel(1, 1, 0))
