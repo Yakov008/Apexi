@@ -7,6 +7,14 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ProgressionTest {
+    @Test fun plateauNeedsThreeComparableSessionsWithoutImprovement() {
+        val sessions = (1L..3L).map { SetEntry(workoutId = it, exerciseId = "bench", kg = 20.0, reps = 8) }
+        assertTrue(possiblePlateau(sessions, 1))
+        assertTrue(!possiblePlateau(sessions.take(2), 1))
+        assertTrue(!possiblePlateau(sessions, 2))
+        assertTrue(!possiblePlateau(sessions.take(2) + sessions.last().copy(reps = 9), 1))
+        assertTrue(!possiblePlateau(sessions.take(2) + sessions.last().copy(kg = 22.5), 1))
+    }
     private fun hint(reps: Int, reserve: Int?): String {
         val now = System.currentTimeMillis()
         val history = List(3) { index ->

@@ -228,7 +228,14 @@ private fun WorkoutEditor(id: Long, catalog: ExerciseCatalog, dao: WorkoutDao, s
                 rows.getJSONArray(it).getString(0) == selected && plan.optInt("reserve$it") > 0
             }
             if (!plan.has("deloadUntil") && !adjusted && target != null && Equipment.ASSISTED_MACHINE !in exercise.equipment) {
-                progressionHint(history, target, exercise.loadType)?.let { Text(it) }
+                val recent by remember(selected) { dao.plateauSets(selected) }.collectAsState(initial = emptyList())
+                val plateau = plan.optInt("dayLevel", -1) == 0 &&
+                    possiblePlateau(recent, target.substringBefore('×').toIntOrNull() ?: 0) &&
+                    history.lastOrNull()?.entry?.workoutId == recent.lastOrNull()?.workoutId
+                if (plateau) {
+                    Text("В трёх сопоставимых тренировках вес и повторы не выросли. Возможен застой.")
+                    Text("Можно снизить рабочий вес примерно на 10% и снова пройти диапазон или выбрать замену упражнения.")
+                } else progressionHint(history, target, exercise.loadType)?.let { Text(it) }
             }
         }
         val repeatId = exercise?.id ?: entries.lastOrNull()?.exerciseId

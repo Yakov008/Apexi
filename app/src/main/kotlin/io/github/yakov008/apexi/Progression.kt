@@ -14,6 +14,14 @@ private fun daysSince(time: Long): Long {
 
 private fun kg(value: Double) = value.toBigDecimal().stripTrailingZeros().toPlainString().replace('.', ',') + " кг"
 
+internal fun possiblePlateau(entries: List<io.github.yakov008.apexi.data.workout.SetEntry>, expected: Int): Boolean {
+    val sessions = entries.groupBy { it.workoutId }.values.toList()
+    if (expected < 1 || sessions.size != 3 || sessions.any { it.size != expected }) return false
+    return sessions.zipWithNext().all { (before, after) ->
+        before.zip(after).all { (a, b) -> b.kg <= a.kg && b.reps <= a.reps }
+    }
+}
+
 internal fun progressionHint(history: List<PreviousWork>, target: String, type: LoadType): String? {
     val match = Regex("""(\d+)×(\d+)–(\d+)""").find(target) ?: return null
     val (sets, low, high) = match.groupValues.drop(1).map(String::toInt)

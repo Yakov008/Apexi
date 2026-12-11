@@ -60,6 +60,15 @@ abstract class WorkoutDao {
         ORDER BY s.id""")
     abstract fun previousWork(exercise: String): Flow<List<PreviousWork>>
 
+    @Query("""SELECT s.* FROM SetEntry s WHERE s.exerciseId = :exercise AND s.warmup = 0
+        AND s.workoutId IN (SELECT w.id FROM Workout w WHERE w.endedAt IS NOT NULL
+            AND instr(w.plan, '"dayLevel":0') > 0 AND instr(w.plan, '"deloadUntil":') = 0
+            AND EXISTS (SELECT 1 FROM SetEntry p WHERE p.workoutId = w.id AND p.warmup = 0
+                AND p.exerciseId = :exercise)
+            ORDER BY w.endedAt DESC, w.id DESC LIMIT 3)
+        ORDER BY s.workoutId, s.id""")
+    abstract fun plateauSets(exercise: String): Flow<List<SetEntry>>
+
     @Query("SELECT * FROM Workout WHERE endedAt IS NULL ORDER BY id DESC LIMIT 1")
     abstract fun active(): Flow<Workout?>
 
